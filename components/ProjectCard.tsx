@@ -11,14 +11,24 @@ export default function ProjectCard({
   project: ProjectMeta;
   locale: Locale;
 }) {
+  const isPng = project.coverImage.toLowerCase().endsWith(".png");
+
   return (
     <Link href={`/${locale}/proyectos/${project.slug}`} className="group block">
-      <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
+      <div
+        className={`relative w-full aspect-[4/5] overflow-hidden bg-surface-container ${
+          isPng ? "shadow-[0_8px_24px_-8px_rgba(28,27,27,0.35)]" : ""
+        }`}
+      >
         <Image
           src={project.coverImage}
           alt={project.title}
           fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className={
+            isPng
+              ? "object-contain p-6 md:p-8"
+              : "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          }
           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"
         />
       </div>

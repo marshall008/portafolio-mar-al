@@ -114,7 +114,7 @@ export default async function ProjectPage({
                       src={image.src}
                       alt={image.caption ?? project.title}
                       fill
-                      className="object-cover"
+                      className="object-contain p-6 md:p-8"
                       sizes={i % 5 === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                     />
                   </div>
