@@ -14,12 +14,6 @@ export default function ProjectsSection({
 }) {
   return (
     <section id="proyectos" className="w-full px-edge-mobile md:px-edge-desktop py-24 md:py-40 bg-surface">
-      <h2 className="font-display text-5xl md:text-display-xl text-on-surface uppercase leading-none mb-16 md:mb-20">
-        {dict.projects.heading1}
-        <br />
-        {dict.projects.heading2}
-      </h2>
-
       {projects.length === 0 ? (
         <p className="font-body text-body-md text-on-surface-variant">{dict.projects.empty}</p>
       ) : (
