@@ -41,13 +41,20 @@ export async function sendContactEmail(data: ContactPayload) {
     ${data.message ? `<p><strong>Missatge:</strong><br/>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>` : ""}
   `;
 
-  return resend.emails.send({
+  const { error } = await resend.emails.send({
     from,
     to,
     replyTo: data.email,
     subject: `Nou contacte: ${serviceLabel} — ${data.name}`,
     html,
   });
+
+  // The Resend SDK doesn't throw on API-level failures (invalid key,
+  // unverified sender, etc.) — it returns { error } instead. Without this
+  // check, a failed send would be silently reported as a success.
+  if (error) {
+    throw new Error(`Resend error: ${error.message}`);
+  }
 }
 
 function escapeHtml(value: string): string {

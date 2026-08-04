@@ -112,13 +112,14 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
     >
       <input
         type="text"
-        name="company"
+        name="hp_field"
         value={form.company}
         onChange={(e) => updateField("company", e.target.value)}
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
-        className="absolute w-0 h-0 opacity-0 overflow-hidden pointer-events-none"
+        hidden
+        style={{ display: "none" }}
       />
 
       <Field
