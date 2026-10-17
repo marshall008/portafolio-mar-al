@@ -39,47 +39,43 @@ export default function Header({
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 pointer-events-none">
-        <div className="relative flex items-center justify-between px-edge-mobile md:px-edge-desktop pt-5">
+      <Link
+        href={base}
+        aria-label={name}
+        onClick={() => setOpen(false)}
+        className="fixed left-edge-mobile md:left-edge-desktop top-5 z-50 font-display text-2xl font-black leading-none text-white mix-blend-difference"
+      >
+        MG.
+      </Link>
+
+      <nav className="hidden md:flex fixed left-1/2 top-4 z-50 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-black/80 px-2 py-1.5">
+        {links.map((link) => (
           <Link
-            href={base}
-            aria-label={name}
-            onClick={() => setOpen(false)}
-            className="pointer-events-auto font-display text-2xl font-black leading-none"
+            key={link.href}
+            href={link.href}
+            className={`rounded-full px-5 py-2 font-label text-label uppercase transition-colors ${
+              link.active
+                ? "bg-primary text-on-primary"
+                : "text-on-surface-variant hover:text-on-surface"
+            }`}
           >
-            MG<span className="text-primary">.</span>
+            {link.label}
           </Link>
+        ))}
+      </nav>
 
-          <nav className="pointer-events-auto hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-black/80 px-2 py-1.5">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`rounded-full px-5 py-2 font-label text-label uppercase transition-colors ${
-                  link.active
-                    ? "bg-primary text-on-primary"
-                    : "text-on-surface-variant hover:text-on-surface"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+      <div className="hidden md:block fixed right-edge-desktop top-6 z-50 text-white mix-blend-difference">
+        <LanguageSwitcher locale={locale} />
+      </div>
 
-          <div className="pointer-events-auto hidden md:block">
-            <LanguageSwitcher locale={locale} />
-          </div>
-
-          <button
-            type="button"
-            className="pointer-events-auto md:hidden p-2 -mr-2"
-            aria-label={open ? dict.nav.close : dict.nav.menu}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <CloseIcon className="w-7 h-7" /> : <MenuIcon className="w-7 h-7" />}
-          </button>
-        </div>
-      </header>
+      <button
+        type="button"
+        className="md:hidden fixed right-3 top-4 z-50 p-2 text-white mix-blend-difference"
+        aria-label={open ? dict.nav.close : dict.nav.menu}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? <CloseIcon className="w-7 h-7" /> : <MenuIcon className="w-7 h-7" />}
+      </button>
 
       {open && (
         <div className="md:hidden fixed inset-0 z-40 bg-surface px-edge-mobile pt-28 pb-10 flex flex-col justify-between">

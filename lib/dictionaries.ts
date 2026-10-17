@@ -20,6 +20,7 @@ export type Dictionary = {
     close: string;
     previous: string;
     next: string;
+    zoom: string;
     empty: string;
   };
   work: {
@@ -30,6 +31,7 @@ export type Dictionary = {
     toolsTitle: string;
   };
   projects: {
+    viewMore: string;
     empty: string;
     backToProjects: string;
     client: string;
@@ -118,11 +120,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       close: "Tancar",
       previous: "Anterior",
       next: "Següent",
+      zoom: "Ampliar",
       empty: "Afegeix fotos a content/photography.json per veure-les aquí.",
     },
     work: { title: "Treballs seleccionats" },
     about: { title: "Sobre mi", toolsTitle: "Eines" },
     projects: {
+      viewMore: "Veure més",
       empty: "Afegeix projectes a content/ca/projects per veure'ls aquí.",
       backToProjects: "Tornar als treballs",
       client: "Client",
@@ -216,11 +220,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       close: "Cerrar",
       previous: "Anterior",
       next: "Siguiente",
+      zoom: "Ampliar",
       empty: "Añade fotos en content/photography.json para verlas aquí.",
     },
     work: { title: "Trabajos seleccionados" },
     about: { title: "Sobre mí", toolsTitle: "Herramientas" },
     projects: {
+      viewMore: "Ver más",
       empty: "Añade proyectos en content/es/projects para verlos aquí.",
       backToProjects: "Volver a los trabajos",
       client: "Cliente",
@@ -314,11 +320,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       close: "Close",
       previous: "Previous",
       next: "Next",
+      zoom: "Enlarge",
       empty: "Add photos in content/photography.json to see them here.",
     },
     work: { title: "Selected work" },
     about: { title: "About", toolsTitle: "Tools" },
     projects: {
+      viewMore: "View more",
       empty: "Add projects in content/en/projects to see them here.",
       backToProjects: "Back to work",
       client: "Client",

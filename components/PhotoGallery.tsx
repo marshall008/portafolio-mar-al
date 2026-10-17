@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { Photo } from "@/lib/content";
 import { ArrowRightIcon, CloseIcon } from "./Icons";
 
-type Labels = { title: string; close: string; previous: string; next: string };
+type Labels = { title: string; close: string; previous: string; next: string; zoom: string };
 
 export default function PhotoGallery({ photos, labels }: { photos: Photo[]; labels: Labels }) {
   const [active, setActive] = useState<number | null>(null);
@@ -44,7 +44,8 @@ export default function PhotoGallery({ photos, labels }: { photos: Photo[]; labe
             type="button"
             onClick={() => setActive(i)}
             aria-label={`${labels.title} ${i + 1}`}
-            className="group relative block w-full mb-2 md:mb-3 break-inside-avoid overflow-hidden bg-surface-container cursor-zoom-in"
+            data-cursor={labels.zoom}
+            className="group relative block w-full mb-2 md:mb-3 break-inside-avoid overflow-hidden bg-surface-container"
           >
             <Image
               src={photo.src}
@@ -63,6 +64,7 @@ export default function PhotoGallery({ photos, labels }: { photos: Photo[]; labe
           role="dialog"
           aria-modal="true"
           aria-label={labels.title}
+          data-lenis-prevent
           className="fixed inset-0 z-[70] bg-black"
           onClick={close}
         >

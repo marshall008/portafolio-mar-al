@@ -112,6 +112,7 @@
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-line-up: line-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes marquee {
@@ -120,6 +121,15 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 
@@ -154,11 +164,32 @@ html {
   color-scheme: dark;
 }
 
+/* Lenis owns smooth scrolling when active. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* The custom cursor replaces the native one on mouse devices only. */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [data-cursor] {
+  cursor: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-fade-up,
+  .animate-line-up,
   .animate-marquee {
     animation: none;
   }

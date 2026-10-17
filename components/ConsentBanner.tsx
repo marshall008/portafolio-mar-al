@@ -29,7 +29,7 @@ export default function ConsentBanner({
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md z-[60] bg-surface-container-high border border-white/15 p-5 md:p-6 flex flex-col gap-4">
+    <div data-lenis-prevent className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md z-[60] bg-surface-container-high border border-white/15 p-5 md:p-6 flex flex-col gap-4">
       <p className="font-body text-body-md text-on-surface-variant">
         {dict.message}{" "}
         <Link

@@ -38,6 +38,8 @@ export type ProjectMeta = {
   client: string;
   order: number;
   summary: string;
+  /** First gallery image different from the cover; shown on hover. */
+  previewImage?: string;
 };
 
 export type GalleryImage = {
@@ -85,6 +87,9 @@ function readProjectMeta(locale: Locale, filename: string): ProjectMeta {
     client: data.client ?? "",
     order: data.order ?? 0,
     summary: data.summary ?? "",
+    previewImage: (Array.isArray(data.gallery) ? (data.gallery as GalleryImage[]) : []).find(
+      (g) => g.src !== data.coverImage
+    )?.src,
   };
 }
 
