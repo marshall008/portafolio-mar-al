@@ -1,6 +1,7 @@
 ---
 title: "Ximoca"
 category: "Sports Identity"
+section: "branding"
 tags: ["Sports Branding", "Crest", "Kit Design"]
 coverImage: "/images/projects/ximoca/crest.png"
 year: 2026

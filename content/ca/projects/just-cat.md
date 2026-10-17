@@ -1,6 +1,7 @@
 ---
 title: "Just Cat"
 category: "Identitat de Marca"
+section: "branding"
 tags: ["Branding", "Disseny Digital", "Editorial"]
 coverImage: "/images/projects/just-cat/cover.jpg"
 year: 2026

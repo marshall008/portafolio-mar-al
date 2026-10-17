@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
 import type { Locale } from "./i18n";
+import { isWorkSection, type WorkSection } from "./constants";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -32,6 +33,8 @@ export type ProjectMeta = {
   slug: string;
   title: string;
   category: string;
+  /** Which section of the Work page the project belongs to. */
+  section: WorkSection;
   tags: string[];
   coverImage: string;
   year: number;
@@ -81,6 +84,7 @@ function readProjectMeta(locale: Locale, filename: string): ProjectMeta {
     slug,
     title: data.title ?? slug,
     category: data.category ?? "",
+    section: isWorkSection(data.section) ? data.section : "branding",
     tags: data.tags ?? [],
     coverImage: data.coverImage ?? "",
     year: data.year ?? new Date().getFullYear(),

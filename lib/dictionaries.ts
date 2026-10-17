@@ -25,6 +25,8 @@ export type Dictionary = {
   };
   work: {
     title: string;
+    sections: { branding: string; sports: string; web: string };
+    soon: string;
   };
   about: {
     title: string;
@@ -123,7 +125,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       zoom: "Ampliar",
       empty: "Afegeix fotos a content/photography.json per veure-les aquí.",
     },
-    work: { title: "Treballs seleccionats" },
+    work: {
+      title: "Treballs seleccionats",
+      sections: { branding: "Branding", sports: "Esports", web: "Disseny web" },
+      soon: "Aviat, nous projectes.",
+    },
     about: { title: "Sobre mi", toolsTitle: "Eines" },
     projects: {
       viewMore: "Veure més",
@@ -223,7 +229,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       zoom: "Ampliar",
       empty: "Añade fotos en content/photography.json para verlas aquí.",
     },
-    work: { title: "Trabajos seleccionados" },
+    work: {
+      title: "Trabajos seleccionados",
+      sections: { branding: "Branding", sports: "Deportes", web: "Diseño web" },
+      soon: "Próximamente, nuevos proyectos.",
+    },
     about: { title: "Sobre mí", toolsTitle: "Herramientas" },
     projects: {
       viewMore: "Ver más",
@@ -323,7 +333,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       zoom: "Enlarge",
       empty: "Add photos in content/photography.json to see them here.",
     },
-    work: { title: "Selected work" },
+    work: {
+      title: "Selected work",
+      sections: { branding: "Branding", sports: "Sports", web: "Web design" },
+      soon: "Coming soon, new projects.",
+    },
     about: { title: "About", toolsTitle: "Tools" },
     projects: {
       viewMore: "View more",

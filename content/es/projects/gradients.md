@@ -1,11 +1,12 @@
 ---
 title: "Gradients"
 category: ""
+section: "sports"
 tags: []
 coverImage: "/images/projects/gradients/cover.jpg"
 year: 2026
 client: ""
-order: 3
+order: 4
 summary: "Estudio de color y tratamientos duotono."
 gallery:
   - src: "/images/projects/gradients/orange.jpg"

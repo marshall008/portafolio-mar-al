@@ -1,6 +1,7 @@
 ---
 title: "Ximoca"
 category: "Identitat Esportiva"
+section: "branding"
 tags: ["Branding Esportiu", "Escut", "Equipacions"]
 coverImage: "/images/projects/ximoca/crest.png"
 year: 2026
