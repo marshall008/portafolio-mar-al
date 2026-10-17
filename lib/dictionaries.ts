@@ -2,17 +2,35 @@ import type { Locale } from "./i18n";
 
 export type Dictionary = {
   nav: {
-    projects: string;
+    home: string;
+    work: string;
+    photography: string;
     about: string;
-    tools: string;
     contact: string;
+    menu: string;
+    close: string;
+  };
+  home: {
+    featured: string;
+    viewAll: string;
+    viewPhotos: string;
+  };
+  photography: {
+    title: string;
+    close: string;
+    previous: string;
+    next: string;
+    empty: string;
+  };
+  work: {
+    title: string;
+  };
+  about: {
+    title: string;
+    toolsTitle: string;
   };
   projects: {
-    heading1: string;
-    heading2: string;
-    selectionLabel: string;
     empty: string;
-    viewCaseStudy: string;
     backToProjects: string;
     client: string;
     year: string;
@@ -81,14 +99,32 @@ export type Dictionary = {
 
 export const dictionaries: Record<Locale, Dictionary> = {
   ca: {
-    nav: { projects: "Projectes", about: "Sobre mi", tools: "Eines", contact: "Contacte" },
+    nav: {
+      home: "Inici",
+      work: "Treballs",
+      photography: "Fotografia",
+      about: "Sobre mi",
+      contact: "Contacte",
+      menu: "Obrir menú",
+      close: "Tancar menú",
+    },
+    home: {
+      featured: "Treballs destacats",
+      viewAll: "Veure tots els treballs",
+      viewPhotos: "Veure tota la fotografia",
+    },
+    photography: {
+      title: "Fotografia",
+      close: "Tancar",
+      previous: "Anterior",
+      next: "Següent",
+      empty: "Afegeix fotos a content/photography.json per veure-les aquí.",
+    },
+    work: { title: "Treballs seleccionats" },
+    about: { title: "Sobre mi", toolsTitle: "Eines" },
     projects: {
-      heading1: "Projectes",
-      heading2: "Destacats",
-      selectionLabel: "Selecció {from}-{to}",
       empty: "Afegeix projectes a content/ca/projects per veure'ls aquí.",
-      viewCaseStudy: "Veure cas d'estudi →",
-      backToProjects: "Tornar als projectes",
+      backToProjects: "Tornar als treballs",
       client: "Client",
       year: "Any",
     },
@@ -161,14 +197,32 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
   },
   es: {
-    nav: { projects: "Proyectos", about: "Sobre mí", tools: "Herramientas", contact: "Contacto" },
+    nav: {
+      home: "Inicio",
+      work: "Trabajos",
+      photography: "Fotografía",
+      about: "Sobre mí",
+      contact: "Contacto",
+      menu: "Abrir menú",
+      close: "Cerrar menú",
+    },
+    home: {
+      featured: "Trabajos destacados",
+      viewAll: "Ver todos los trabajos",
+      viewPhotos: "Ver toda la fotografía",
+    },
+    photography: {
+      title: "Fotografía",
+      close: "Cerrar",
+      previous: "Anterior",
+      next: "Siguiente",
+      empty: "Añade fotos en content/photography.json para verlas aquí.",
+    },
+    work: { title: "Trabajos seleccionados" },
+    about: { title: "Sobre mí", toolsTitle: "Herramientas" },
     projects: {
-      heading1: "Proyectos",
-      heading2: "Destacados",
-      selectionLabel: "Selección {from}-{to}",
       empty: "Añade proyectos en content/es/projects para verlos aquí.",
-      viewCaseStudy: "Ver caso de estudio →",
-      backToProjects: "Volver a proyectos",
+      backToProjects: "Volver a los trabajos",
       client: "Cliente",
       year: "Año",
     },
@@ -241,14 +295,32 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
   },
   en: {
-    nav: { projects: "Projects", about: "About", tools: "Tools", contact: "Contact" },
+    nav: {
+      home: "Home",
+      work: "Work",
+      photography: "Photography",
+      about: "About",
+      contact: "Contact",
+      menu: "Open menu",
+      close: "Close menu",
+    },
+    home: {
+      featured: "Featured work",
+      viewAll: "View all work",
+      viewPhotos: "View all photography",
+    },
+    photography: {
+      title: "Photography",
+      close: "Close",
+      previous: "Previous",
+      next: "Next",
+      empty: "Add photos in content/photography.json to see them here.",
+    },
+    work: { title: "Selected work" },
+    about: { title: "About", toolsTitle: "Tools" },
     projects: {
-      heading1: "Selected",
-      heading2: "Projects",
-      selectionLabel: "Selection {from}-{to}",
       empty: "Add projects in content/en/projects to see them here.",
-      viewCaseStudy: "View case study →",
-      backToProjects: "Back to projects",
+      backToProjects: "Back to work",
       client: "Client",
       year: "Year",
     },

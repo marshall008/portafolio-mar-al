@@ -12,17 +12,19 @@ export default function ProjectsSection({
   locale: Locale;
   dict: Dictionary;
 }) {
+  if (projects.length === 0) {
+    return (
+      <p className="px-edge-mobile md:px-edge-desktop font-body text-body-md text-on-surface-variant">
+        {dict.projects.empty}
+      </p>
+    );
+  }
+
   return (
-    <section id="proyectos" className="w-full px-edge-mobile md:px-edge-desktop py-24 md:py-40 bg-surface">
-      {projects.length === 0 ? (
-        <p className="font-body text-body-md text-on-surface-variant">{dict.projects.empty}</p>
-      ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-16">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} locale={locale} />
-          ))}
-        </div>
-      )}
-    </section>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <ProjectCard key={project.slug} project={project} locale={locale} />
+      ))}
+    </div>
   );
 }

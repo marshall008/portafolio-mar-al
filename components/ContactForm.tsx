@@ -90,7 +90,7 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
 
   if (status === "success") {
     return (
-      <div className="bg-surface p-8 md:p-12 shadow-2xl text-on-surface flex flex-col gap-4">
+      <div className="bg-surface-container border border-white/10 p-6 md:p-10 text-on-surface flex flex-col gap-4">
         <h3 className="font-display text-3xl uppercase text-primary">{t.successTitle}</h3>
         <p className="font-body text-body-md text-on-surface-variant">{t.successBody}</p>
         <button
@@ -108,7 +108,7 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-surface p-8 md:p-12 shadow-2xl text-on-surface flex flex-col gap-8 md:gap-10"
+      className="bg-surface-container border border-white/10 p-6 md:p-10 text-on-surface flex flex-col gap-8 md:gap-10"
     >
       <input
         type="text"
@@ -222,7 +222,7 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
       <button
         type="submit"
         disabled={status === "loading"}
-        className="bg-on-surface text-surface hover:bg-primary hover:text-on-primary font-display text-2xl md:text-3xl uppercase py-5 md:py-6 px-8 transition-colors duration-300 flex justify-between items-center w-full mt-2 group disabled:opacity-60"
+        className="bg-primary text-on-primary hover:bg-on-surface font-display font-black text-2xl md:text-3xl uppercase py-5 md:py-6 px-8 transition-colors duration-300 flex justify-between items-center w-full mt-2 group disabled:opacity-60"
       >
         {status === "loading" ? t.sending : t.send}
         <ArrowRightIcon className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
@@ -257,6 +257,6 @@ function Field({
 
 function inputClass(hasError: boolean) {
   return `w-full bg-transparent border-b-2 ${
-    hasError ? "border-error" : "border-on-surface"
-  } py-2 font-body text-body-lg focus:outline-none focus:border-primary transition-colors placeholder:text-surface-dim`;
+    hasError ? "border-error" : "border-white/30"
+  } py-2 font-body text-body-lg focus:outline-none focus:border-primary transition-colors placeholder:text-surface-dim [&>option]:bg-[#101012] [&>option]:text-[#f5f5f4]`;
 }

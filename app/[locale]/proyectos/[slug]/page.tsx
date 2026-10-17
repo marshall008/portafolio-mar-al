@@ -30,6 +30,8 @@ export async function generateMetadata({
   };
 }
 
+const isPng = (src: string) => src.toLowerCase().endsWith(".png");
+
 export default async function ProjectPage({
   params,
 }: {
@@ -46,32 +48,34 @@ export default async function ProjectPage({
   return (
     <>
       <Header name={about.name} locale={locale} dict={dict} />
-      <main className="pt-20 md:pt-24">
-        <section className="w-full px-edge-mobile md:px-edge-desktop py-16 md:py-24 bg-surface-bright">
+      <main>
+        <section className="w-full px-edge-mobile md:px-edge-desktop pt-32 md:pt-44 pb-12 md:pb-16">
           <Link
-            href={`/${locale}#proyectos`}
+            href={`/${locale}/work`}
             className="inline-flex items-center gap-2 font-label text-label uppercase text-on-surface-variant hover:text-primary transition-colors mb-10"
           >
             <ArrowRightIcon className="w-4 h-4 rotate-180" />
             {dict.projects.backToProjects}
           </Link>
 
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="border border-on-surface px-3 py-1 font-label text-[11px] uppercase text-on-surface"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {project.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-6">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="border border-white/25 px-3 py-1 font-label text-[11px] uppercase text-on-surface-variant"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
 
-          <h1 className="font-display text-5xl md:text-display-lg text-on-surface uppercase leading-[0.9] mb-8">
+          <h1 className="font-display font-black uppercase leading-[0.85] text-[length:clamp(3rem,10vw,9rem)] mb-8">
             {project.title}
           </h1>
 
-          <div className="flex flex-wrap gap-x-12 gap-y-2 font-label text-label text-on-surface-variant uppercase mb-12">
+          <div className="flex flex-wrap gap-x-12 gap-y-2 font-label text-label text-on-surface-variant uppercase">
             {project.client && (
               <span>
                 {dict.projects.client}: {project.client}
@@ -83,7 +87,11 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <div className="w-full aspect-[4/3] md:aspect-[21/9] relative bg-surface-container">
+        <div
+          className={`w-full aspect-[4/3] md:aspect-[21/9] relative ${
+            isPng(project.coverImage) ? "bg-[#efece9]" : "bg-surface-container"
+          }`}
+        >
           <Image
             src={project.coverImage}
             alt={project.title}
@@ -94,28 +102,28 @@ export default async function ProjectPage({
           />
         </div>
 
-        <section className="w-full px-edge-mobile md:px-edge-desktop py-16 md:py-24 max-w-3xl">
-          <div
-            className="prose prose-lg max-w-none prose-headings:font-display prose-headings:uppercase prose-p:font-body prose-p:text-on-surface-variant prose-a:text-primary"
-            dangerouslySetInnerHTML={{ __html: project.contentHtml }}
-          />
-        </section>
+        {project.contentHtml.trim() && (
+          <section className="w-full px-edge-mobile md:px-edge-desktop py-16 md:py-24 max-w-3xl">
+            <div
+              className="prose prose-lg prose-invert max-w-none prose-headings:font-display prose-headings:font-black prose-headings:uppercase prose-p:font-body prose-p:text-on-surface-variant prose-a:text-primary"
+              dangerouslySetInnerHTML={{ __html: project.contentHtml }}
+            />
+          </section>
+        )}
 
         {project.gallery.length > 0 && (
-          <section className="w-full px-edge-mobile md:px-edge-desktop pb-24 md:pb-32">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-gutter">
-              {project.gallery.map((image, i) => (
-                <figure
-                  key={image.src}
-                  className={i % 5 === 0 ? "md:col-span-2" : undefined}
-                >
-                  <div className="relative w-full aspect-[16/10] bg-surface-container overflow-hidden">
+          <section className="w-full px-edge-mobile md:px-edge-desktop pt-12 md:pt-20 pb-24 md:pb-32">
+            <div className="columns-1 md:columns-2 gap-4 md:gap-6">
+              {project.gallery.map((image) => (
+                <figure key={image.src} className="break-inside-avoid mb-4 md:mb-6">
+                  <div className={isPng(image.src) ? "bg-[#efece9] p-8 md:p-12" : undefined}>
                     <Image
                       src={image.src}
                       alt={image.caption ?? project.title}
-                      fill
-                      className="object-contain p-6 md:p-8"
-                      sizes={i % 5 === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
+                      width={0}
+                      height={0}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="w-full h-auto"
                     />
                   </div>
                   {image.caption && (

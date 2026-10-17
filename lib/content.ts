@@ -19,6 +19,8 @@ export type About = {
   location: string;
   email: string;
   cta: string;
+  pillarsLead: string;
+  pillars: { title: string; body: string }[];
   social: {
     instagram?: string;
     behance?: string;
@@ -51,6 +53,16 @@ export type Project = ProjectMeta & {
 export function getAbout(locale: Locale): About {
   const raw = fs.readFileSync(path.join(CONTENT_DIR, locale, "about.json"), "utf8");
   return JSON.parse(raw) as About;
+}
+
+export type Photo = {
+  src: string;
+};
+
+export function getPhotos(): Photo[] {
+  const file = path.join(CONTENT_DIR, "photography.json");
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, "utf8")) as Photo[];
 }
 
 export function getTools(locale: Locale): string[] {

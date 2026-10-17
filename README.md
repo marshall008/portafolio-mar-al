@@ -34,7 +34,9 @@ content/
   "bio": "...",
   "location": "Catalunya / Remot",
   "email": "marcalgarciapallares@gmail.com",
-  "cta": "Veure Portafoli",
+  "cta": "Veure treballs",
+  "pillarsLead": "Dissenyo amb",
+  "pillars": [{ "title": "Estratègia", "body": "..." }],
   "social": { "instagram": "https://instagram.com/mviisualss" }
 }
 ```
@@ -148,7 +150,10 @@ Recomanació: **Vercel**, gratuït per a aquest ús, integració nativa amb Next
 app/
   [locale]/
     layout.tsx          ← layout arrel (html, fonts, metadata, banner de consentiment)
-    page.tsx             ← home
+    page.tsx             ← Inici (hero + mosaic de treballs)
+    work/                 ← Treballs (mosaic de tots els projectes)
+    about/                ← Sobre mi (bio, pilars, eines)
+    contact/              ← Contacte (formulari)
     proyectos/[slug]/    ← detall de projecte
     privacy/              ← política de privacitat
   api/contact/route.ts   ← endpoint del formulari (validació, rate limit, honeypot)

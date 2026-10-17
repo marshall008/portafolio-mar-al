@@ -20,39 +20,39 @@ export default function Footer({
   ].filter((s) => s.href);
 
   return (
-    <footer className="w-full bg-inverse-surface py-16 md:py-24 px-edge-mobile md:px-edge-desktop">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-        <div className="md:col-span-6">
-          <h2 className="font-display text-4xl md:text-6xl text-inverse-on-surface leading-none mb-6 md:mb-12 uppercase">
+    <footer className="w-full border-t border-white/10 py-14 md:py-20 px-edge-mobile md:px-edge-desktop">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div className="md:col-span-7">
+          <h2 className="font-display font-black text-4xl md:text-6xl uppercase leading-none mb-6">
             {dict.footer.heading}
           </h2>
-          <p className="font-body text-body-md text-surface-dim max-w-md">{dict.footer.tagline}</p>
+          <p className="font-body text-body-md text-on-surface-variant max-w-md">{dict.footer.tagline}</p>
           <a
             href={`mailto:${about.email}`}
-            className="mt-6 md:mt-8 inline-block font-body text-body-md md:text-body-lg text-inverse-on-surface hover:text-primary-dim transition-colors"
+            className="mt-6 inline-block font-display text-xl md:text-3xl font-bold text-primary hover:text-on-surface transition-colors break-all"
           >
             {about.email}
           </a>
         </div>
-        <div className="md:col-span-6 flex flex-col md:items-end gap-4 mt-8 md:mt-0">
+        <div className="md:col-span-5 flex flex-col md:items-end gap-4">
           {social.map((s) => (
             <a
               key={s.label}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-label text-label text-surface-dim hover:text-primary-dim transition-colors uppercase"
+              className="font-label text-label text-on-surface-variant hover:text-primary transition-colors uppercase"
             >
               {s.label}
             </a>
           ))}
           <Link
             href={`/${locale}/privacy`}
-            className="mt-8 md:mt-12 font-label text-label text-surface-dim hover:text-primary-dim transition-colors uppercase"
+            className="mt-6 font-label text-label text-on-surface-variant hover:text-primary transition-colors uppercase"
           >
             {dict.privacy.title}
           </Link>
-          <div className="font-label text-label text-surface-dim/60 uppercase">
+          <div className="font-label text-label text-outline uppercase">
             © {year} {about.name}
           </div>
         </div>

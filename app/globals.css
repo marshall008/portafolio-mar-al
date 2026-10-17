@@ -1,36 +1,37 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Dark theme: near-black surfaces, one acid-yellow accent (--color-primary). */
 :root {
-  --color-primary: #aa3000;
-  --color-primary-container: #d43f00;
-  --color-primary-dim: #ffb59e;
-  --color-on-primary: #ffffff;
+  --color-primary: #dcff50;
+  --color-primary-container: #c4ec2a;
+  --color-primary-dim: #eaff9a;
+  --color-on-primary: #0a0a0a;
 
-  --color-secondary: #0024c0;
-  --color-secondary-container: #0033fe;
-  --color-secondary-dim: #bcc3ff;
-  --color-on-secondary: #ffffff;
+  --color-secondary: #f5f5f4;
+  --color-secondary-container: #e7e5e4;
+  --color-secondary-dim: #a8a29e;
+  --color-on-secondary: #040405;
 
-  --color-surface: #fcf9f8;
-  --color-surface-bright: #fcf9f8;
-  --color-surface-container: #f0edec;
-  --color-surface-container-low: #f6f3f2;
-  --color-surface-container-high: #ebe7e7;
-  --color-surface-dim: #dcd9d9;
-  --color-surface-lowest: #ffffff;
+  --color-surface: #040405;
+  --color-surface-bright: #040405;
+  --color-surface-container: #101012;
+  --color-surface-container-low: #0a0a0c;
+  --color-surface-container-high: #17171a;
+  --color-surface-dim: #55555b;
+  --color-surface-lowest: #000000;
 
-  --color-on-surface: #1c1b1b;
-  --color-on-surface-variant: #5c4037;
-  --color-outline: #916f65;
-  --color-outline-variant: #e6beb2;
+  --color-on-surface: #f5f5f4;
+  --color-on-surface-variant: #a1a1a6;
+  --color-outline: #6b6b72;
+  --color-outline-variant: #2a2a2e;
 
-  --color-inverse-surface: #313030;
-  --color-inverse-on-surface: #f3f0ef;
+  --color-inverse-surface: #f5f5f4;
+  --color-inverse-on-surface: #040405;
 
-  --color-error: #ba1a1a;
-  --color-error-container: #ffdad6;
-  --color-on-error: #ffffff;
+  --color-error: #ff6b6b;
+  --color-error-container: #3a1212;
+  --color-on-error: #040405;
 }
 
 @theme inline {
@@ -71,17 +72,17 @@
 
   --text-display-2xl: 160px;
   --text-display-2xl--line-height: 140px;
-  --text-display-2xl--letter-spacing: -0.04em;
+  --text-display-2xl--letter-spacing: -0.03em;
   --text-display-2xl--font-weight: 900;
 
   --text-display-xl: 120px;
   --text-display-xl--line-height: 110px;
-  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-xl--letter-spacing: -0.03em;
   --text-display-xl--font-weight: 900;
 
   --text-display-lg: 80px;
   --text-display-lg--line-height: 80px;
-  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 900;
 
   --text-headline: 48px;
@@ -105,14 +106,12 @@
   --text-label--font-weight: 500;
 
   /* Spacing */
-  --spacing-edge-mobile: 24px;
-  --spacing-edge-desktop: 80px;
-  --spacing-section-gap: 200px;
+  --spacing-edge-mobile: 20px;
+  --spacing-edge-desktop: 40px;
   --spacing-gutter: 40px;
-  --spacing-stack-gap: 32px;
-  --spacing-container-max: 1440px;
 
   --animate-marquee: marquee 28s linear infinite;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes marquee {
@@ -124,9 +123,25 @@
   }
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-on-surface);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 ::-webkit-scrollbar {
@@ -136,14 +151,15 @@ body {
 html {
   scrollbar-width: none;
   scroll-behavior: smooth;
-}
-
-section[id] {
-  scroll-margin-top: 96px;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-marquee {
+    animation: none;
   }
 }

@@ -5,7 +5,13 @@
   "bio": "I'm Marçal Garcia, a graphic designer specialized in visual identity, branding, editorial and packaging design. I see design as a balance between strategy, functionality and aesthetic sensibility. Every project is an opportunity to build a meaningful identity, taking care of every decision down to the smallest detail.",
   "location": "Catalonia / Remote",
   "email": "marcalgarciapallares@gmail.com",
-  "cta": "View Portfolio",
+  "cta": "View work",
+  "pillarsLead": "I design with",
+  "pillars": [
+    { "title": "Strategy", "body": "Every project starts by understanding the brand, its context and who it speaks to." },
+    { "title": "Functionality", "body": "An identity has to work on every medium it will live on, from screen to print." },
+    { "title": "Aesthetic sensitivity", "body": "I take care of every decision down to the smallest detail." }
+  ],
   "social": {
     "instagram": "https://instagram.com/mviisualss"
   }

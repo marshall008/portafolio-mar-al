@@ -29,25 +29,23 @@ export default function ConsentBanner({
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-[60] bg-on-surface text-surface px-edge-mobile md:px-edge-desktop py-5 md:py-6 border-t-4 border-primary">
-      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-10 max-w-5xl mx-auto">
-        <p className="font-body text-body-md text-surface-dim flex-1">
-          {dict.message}{" "}
-          <Link
-            href={`/${locale}/privacy`}
-            className="underline underline-offset-2 hover:text-primary-dim transition-colors"
-          >
-            {dict.policyLabel}
-          </Link>
-        </p>
-        <button
-          type="button"
-          onClick={accept}
-          className="shrink-0 bg-primary hover:bg-secondary text-on-primary font-label text-label uppercase py-3 px-8 transition-colors w-full md:w-auto"
+    <div className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md z-[60] bg-surface-container-high border border-white/15 p-5 md:p-6 flex flex-col gap-4">
+      <p className="font-body text-body-md text-on-surface-variant">
+        {dict.message}{" "}
+        <Link
+          href={`/${locale}/privacy`}
+          className="text-on-surface underline underline-offset-2 hover:text-primary transition-colors"
         >
-          {dict.accept}
-        </button>
-      </div>
+          {dict.policyLabel}
+        </Link>
+      </p>
+      <button
+        type="button"
+        onClick={accept}
+        className="bg-primary hover:bg-on-surface text-on-primary font-label text-label uppercase py-3 px-8 transition-colors"
+      >
+        {dict.accept}
+      </button>
     </div>
   );
 }

@@ -5,7 +5,13 @@
   "bio": "Soy Marçal Garcia, diseñador gráfico especializado en identidad visual, branding, editorial y packaging. Entiendo el diseño como un equilibrio entre estrategia, funcionalidad y sensibilidad estética. Cada proyecto es una oportunidad para construir una identidad con sentido, cuidando cada decisión hasta el mínimo detalle.",
   "location": "Cataluña / Remoto",
   "email": "marcalgarciapallares@gmail.com",
-  "cta": "Ver Portafolio",
+  "cta": "Ver trabajos",
+  "pillarsLead": "Diseño con",
+  "pillars": [
+    { "title": "Estrategia", "body": "Cada proyecto parte de entender la marca, su contexto y a quién se dirige." },
+    { "title": "Funcionalidad", "body": "Una identidad tiene que funcionar en todos los soportes donde vivirá, de la pantalla a la impresión." },
+    { "title": "Sensibilidad estética", "body": "Cuido cada decisión hasta el mínimo detalle." }
+  ],
   "social": {
     "instagram": "https://instagram.com/mviisualss"
   }

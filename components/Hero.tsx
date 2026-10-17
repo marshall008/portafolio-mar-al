@@ -1,37 +1,32 @@
+import Link from "next/link";
 import type { About } from "@/lib/content";
-import { ArrowDownIcon } from "./Icons";
+import type { Locale } from "@/lib/i18n";
+import { ArrowRightIcon } from "./Icons";
 
-export default function Hero({ about }: { about: About }) {
+export default function Hero({ about, locale }: { about: About; locale: Locale }) {
+  const [first, ...rest] = about.name.split(" ");
+
   return (
-    <section
-      id="sobre-mi"
-      className="min-h-screen relative w-full flex flex-col justify-center px-edge-mobile md:px-edge-desktop pt-32 md:pt-40 pb-24 md:pb-32 overflow-hidden bg-surface-bright"
-    >
-      <div className="absolute top-0 right-0 w-[65vw] md:w-[50vw] h-full bg-primary -skew-x-12 translate-x-1/4 opacity-90 z-0" />
+    <section className="min-h-[100svh] flex flex-col justify-center px-edge-mobile md:px-edge-desktop pt-28 pb-14">
+      <h1 className="font-display font-black uppercase leading-[0.82] text-[length:clamp(4rem,17vw,17rem)] animate-fade-up">
+        <span className="block">{first}</span>
+        <span className="block text-primary">{rest.join(" ")}</span>
+      </h1>
 
-      <div className="relative z-10 flex flex-col gap-6 max-w-3xl">
-        <h1 className="font-display text-headline md:text-display-2xl text-on-surface uppercase leading-[0.9] md:leading-[0.8]">
-          {about.taglineLines.map((line, i) => (
-            <span key={i} className={i === 1 ? "text-primary block" : "block"}>
-              {line}
-            </span>
-          ))}
-        </h1>
-
-        <div className="mt-6 md:mt-12 bg-surface p-6 md:p-8 max-w-lg shadow-xl relative z-20 border-l-4 border-on-surface">
-          <p className="font-body text-body-md md:text-body-lg text-on-surface-variant">
-            {about.bio}
-          </p>
-          <div className="mt-6 md:mt-8">
-            <a
-              href="#proyectos"
-              className="inline-flex items-center gap-2 bg-primary hover:bg-secondary text-on-primary font-label text-label uppercase py-4 px-8 transition-colors duration-300 w-full md:w-auto justify-center"
-            >
-              {about.cta}
-              <ArrowDownIcon className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
+      <div
+        className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-end md:justify-between gap-8 animate-fade-up"
+        style={{ animationDelay: "0.25s" }}
+      >
+        <p className="font-display text-3xl md:text-5xl font-bold max-w-2xl leading-[1.05]">
+          {about.taglineLines.join(" ")}
+        </p>
+        <Link
+          href={`/${locale}/work`}
+          className="group inline-flex items-center justify-between gap-6 bg-primary text-on-primary font-label text-label uppercase py-4 px-7 hover:bg-on-surface transition-colors self-start md:self-auto"
+        >
+          {about.cta}
+          <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </Link>
       </div>
     </section>
   );
