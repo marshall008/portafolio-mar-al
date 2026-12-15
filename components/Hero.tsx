@@ -3,6 +3,7 @@ import type { About } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { ArrowRightIcon } from "./Icons";
 import HeroLogo from "./HeroLogo";
+import Magnetic from "./Magnetic";
 
 /**
  * A line whose content slides up from behind a mask. The generous bottom
@@ -83,8 +84,9 @@ export default function Hero({ about, locale }: { about: About; locale: Locale }
               </span>
             ))}
           </p>
+          <Magnetic className="self-start md:self-auto">
           <span
-            className="glow-ring glow-ring--always rounded-full self-start md:self-auto animate-fade-up"
+            className="glow-ring glow-ring--always rounded-full animate-fade-up"
             style={{ animationDelay: "0.9s" }}
           >
             <Link
@@ -95,6 +97,7 @@ export default function Hero({ about, locale }: { about: About; locale: Locale }
               <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </span>
+          </Magnetic>
         </div>
       </div>
     </section>

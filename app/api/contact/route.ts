@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendContactEmail } from "@/lib/email";
-import { isServiceKey } from "@/lib/constants";
+import { BUDGET_KEYS, DEADLINE_KEYS, NEED_KEYS, isOneOf } from "@/lib/constants";
 import { isRateLimited } from "@/lib/rateLimit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,11 +45,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, phone, service, message, company } = (body ?? {}) as Record<string, unknown>;
+  const input = (body ?? {}) as Record<string, unknown>;
+  const { need, deadline, budget, message, name, email, company, phone, website } = input;
 
   // Honeypot: a hidden field real users never fill in. Bots that autofill every
   // field will trip it — pretend success without sending an email.
-  if (typeof company === "string" && company.trim().length > 0) {
+  if (typeof website === "string" && website.trim().length > 0) {
     return NextResponse.json({ ok: true });
   }
 
@@ -61,27 +62,45 @@ export async function POST(request: Request) {
   if (typeof email !== "string" || !EMAIL_RE.test(email.trim()) || email.length > MAX_FIELD_LENGTH) {
     errors.email = "Introduce un email válido.";
   }
-  if (typeof phone !== "string" || phone.trim().length < 6 || phone.length > MAX_FIELD_LENGTH) {
-    errors.phone = "Introduce un teléfono válido.";
-  }
-  if (typeof service !== "string" || !isServiceKey(service)) {
-    errors.service = "Selecciona un tipo de servicio.";
+  if (!isOneOf(NEED_KEYS, need)) {
+    errors.need = "Selecciona qué necesitas.";
   }
   if (typeof message === "string" && message.length > MAX_FIELD_LENGTH) {
     errors.message = "El mensaje es demasiado largo.";
+  }
+  for (const [field, value] of [["company", company], ["phone", phone]] as const) {
+    if (typeof value === "string" && value.length > MAX_FIELD_LENGTH) {
+      errors[field] = "Texto demasiado largo.";
+    }
+  }
+
+  // Optional selects: an empty value is fine, anything else must be a known key.
+  const optional = (keys: readonly string[], value: unknown) =>
+    typeof value === "string" && value !== "" && !keys.includes(value) ? "Valor no válido." : undefined;
+  const selectErrors: [string, string | undefined][] = [
+    ["deadline", optional(DEADLINE_KEYS, deadline)],
+    ["budget", optional(BUDGET_KEYS, budget)],
+  ];
+  for (const [field, problem] of selectErrors) {
+    if (problem) errors[field] = problem;
   }
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ ok: false, errors }, { status: 400 });
   }
 
+  const clean = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined);
+
   try {
     await sendContactEmail({
+      need: need as string,
+      deadline: clean(deadline),
+      budget: clean(budget),
+      message: clean(message),
       name: (name as string).trim(),
       email: (email as string).trim(),
-      phone: (phone as string).trim(),
-      service: service as string,
-      message: typeof message === "string" && message.trim() ? message.trim() : undefined,
+      company: clean(company),
+      phone: clean(phone),
     });
     return NextResponse.json({ ok: true });
   } catch (err) {

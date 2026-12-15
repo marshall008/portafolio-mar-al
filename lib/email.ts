@@ -1,19 +1,15 @@
 import { Resend } from "resend";
-import type { ServiceKey } from "./constants";
+import { getDictionary } from "./dictionaries";
 
 export type ContactPayload = {
+  need: string;
+  deadline?: string;
+  budget?: string;
+  message?: string;
   name: string;
   email: string;
-  phone: string;
-  service: string;
-  message?: string;
-};
-
-const SERVICE_LABELS_CA: Record<ServiceKey, string> = {
-  brand: "Disseny de marca",
-  sports: "Disseny esportiu",
-  editorial: "Disseny editorial",
-  web: "Disseny web",
+  company?: string;
+  phone?: string;
 };
 
 export async function sendContactEmail(data: ContactPayload) {
@@ -30,22 +26,38 @@ export async function sendContactEmail(data: ContactPayload) {
     throw new Error("CONTACT_TO_EMAIL no está configurada");
   }
 
-  const serviceLabel = SERVICE_LABELS_CA[data.service as ServiceKey] ?? data.service;
+  // The email is always written in Catalan, whatever language the visitor used.
+  const form = getDictionary("ca").contact.form;
+  const lookup = (group: Record<string, string>, key?: string) => (key ? group[key] ?? key : undefined);
+
+  const needLabel = lookup(form.options.need, data.need) ?? data.need;
+
+  const rows: [string, string | undefined][] = [
+    ["Què necessita", needLabel],
+    ["Termini", lookup(form.options.deadline, data.deadline)],
+    ["Pressupost", lookup(form.options.budget, data.budget)],
+    ["Nom", data.name],
+    ["Email", data.email],
+    ["Empresa", data.company],
+    ["Telèfon", data.phone],
+  ];
+
+  const list = rows
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<p><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value as string)}</p>`)
+    .join("");
 
   const html = `
-    <h2>Nou missatge des del portafoli</h2>
-    <p><strong>Nom:</strong> ${escapeHtml(data.name)}</p>
-    <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-    <p><strong>Telèfon:</strong> ${escapeHtml(data.phone)}</p>
-    <p><strong>Servei:</strong> ${escapeHtml(serviceLabel)}</p>
-    ${data.message ? `<p><strong>Missatge:</strong><br/>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>` : ""}
+    <h2>Nou brief des del portafoli</h2>
+    ${list}
+    ${data.message ? `<p><strong>Descripció:</strong><br/>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>` : ""}
   `;
 
   const { error } = await resend.emails.send({
     from,
     to,
     replyTo: data.email,
-    subject: `Nou contacte: ${serviceLabel} — ${data.name}`,
+    subject: `Nou brief: ${needLabel} — ${data.name}`,
     html,
   });
 

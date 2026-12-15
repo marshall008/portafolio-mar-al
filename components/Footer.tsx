@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { About } from "@/lib/content";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
+import LocalTime from "./LocalTime";
 
 export default function Footer({
   about,
@@ -27,6 +28,13 @@ export default function Footer({
             {dict.footer.heading}
           </h2>
           <p className="font-body text-body-md text-on-surface-variant max-w-md">{dict.footer.tagline}</p>
+          <p className="mt-6 inline-flex items-center gap-3 font-label text-label uppercase text-on-surface">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+            </span>
+            {dict.footer.available}
+          </p>
           <a
             href={`mailto:${about.email}`}
             className="mt-6 inline-block font-display text-xl md:text-3xl font-bold text-primary hover:text-on-surface transition-colors break-all"
@@ -52,6 +60,7 @@ export default function Footer({
           >
             {dict.privacy.title}
           </Link>
+          <LocalTime locale={locale} label={`${about.location.split(" / ")[0]} ·`} />
           <div className="font-label text-label text-outline uppercase">
             © {year} {about.name}
           </div>

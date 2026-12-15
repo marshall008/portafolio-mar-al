@@ -26,11 +26,24 @@ export default function ContactSection({
               {dict.contact.intro}
             </p>
           </div>
-          <div>
+          <div className="flex flex-col gap-8">
+            <div>
+              <p className="font-label text-label uppercase text-outline mb-2">
+                {dict.contact.directLabel}
+              </p>
+              <a
+                href={`mailto:${about.email}`}
+                className="font-display text-xl md:text-2xl font-bold break-all hover:text-primary transition-colors"
+              >
+                {about.email}
+              </a>
+            </div>
+            <div>
             <p className="font-label text-label uppercase text-outline mb-2">
               {dict.contact.locationLabel}
             </p>
             <p className="font-display text-2xl font-bold">{about.location}</p>
+            </div>
           </div>
         </div>
 

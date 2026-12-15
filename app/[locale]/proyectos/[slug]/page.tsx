@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjectSlugs, getAbout } from "@/lib/content";
 import { getSocialPosts } from "@/lib/social";
+import { getPalette } from "@/lib/palettes";
 import { getDictionary } from "@/lib/dictionaries";
 import { locales, isLocale, defaultLocale, type Locale } from "@/lib/i18n";
 import Header from "@/components/Header";
@@ -11,6 +12,7 @@ import Footer from "@/components/Footer";
 import { ArrowRightIcon } from "@/components/Icons";
 import TagChips from "@/components/TagChips";
 import ProjectImpact from "@/components/ProjectImpact";
+import PaletteSwatches from "@/components/PaletteSwatches";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -111,6 +113,7 @@ export default async function ProjectPage({
         )}
 
         <ProjectImpact posts={getSocialPosts(slug)} locale={locale} dict={dict} />
+        <PaletteSwatches colors={getPalette(slug)} label={dict.projects.palette} />
 
         {project.contentHtml.trim() && (
           <section className="w-full px-edge-mobile md:px-edge-desktop py-16 md:py-24 max-w-3xl">

@@ -22,6 +22,8 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hides the on-screen Next.js indicator in development; errors are still shown.
+  devIndicators: false,
   async headers() {
     return [
       {

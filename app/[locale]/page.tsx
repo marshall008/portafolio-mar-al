@@ -6,6 +6,7 @@ import { locales, isLocale, defaultLocale, type Locale } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
+import StudioSections from "@/components/StudioSections";
 import Footer from "@/components/Footer";
 import { ArrowRightIcon } from "@/components/Icons";
 
@@ -56,6 +57,8 @@ export default async function Home({
             </Link>
           </div>
         </section>
+
+        <StudioSections dict={dict} locale={locale} />
 
         {photos.length > 0 && (
           <section className="pb-24 md:pb-32">

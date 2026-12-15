@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import type { BudgetKey, DeadlineKey, NeedKey, ServiceKey } from "./constants";
 
 export type Dictionary = {
   nav: {
@@ -27,6 +28,9 @@ export type Dictionary = {
     title: string;
     sections: { branding: string; sports: string; web: string };
     soon: string;
+    view: string;
+    viewGrid: string;
+    viewList: string;
   };
   about: {
     title: string;
@@ -43,23 +47,45 @@ export type Dictionary = {
     clientPost: string;
     viewPost: string;
     updated: string;
+    palette: string;
+  };
+  studio: {
+    whatTitle: string;
+    whatLead: string;
+    serviceBodies: Record<ServiceKey, string>;
+    howTitle: string;
+    howLead: string;
+    project: { title: string; body: string; cta: string };
   };
   contact: {
     heading1: string;
     heading2: string;
     intro: string;
     locationLabel: string;
+    directLabel: string;
     form: {
+      detailsTitle: string;
+      need: string;
+      deadline: string;
+      budget: string;
+      selectPlaceholder: string;
+      storyTitle: string;
+      message: string;
+      messagePlaceholder: string;
+      contactTitle: string;
       name: string;
       namePlaceholder: string;
       email: string;
       emailPlaceholder: string;
+      company: string;
+      companyPlaceholder: string;
       phone: string;
       phonePlaceholder: string;
-      service: string;
-      servicePlaceholder: string;
-      message: string;
-      messagePlaceholder: string;
+      options: {
+        need: Record<NeedKey, string>;
+        deadline: Record<DeadlineKey, string>;
+        budget: Record<BudgetKey, string>;
+      };
       send: string;
       sending: string;
       successTitle: string;
@@ -70,8 +96,7 @@ export type Dictionary = {
       errors: {
         name: string;
         email: string;
-        phone: string;
-        service: string;
+        need: string;
         generic: string;
       };
     };
@@ -79,6 +104,7 @@ export type Dictionary = {
   footer: {
     heading: string;
     tagline: string;
+    available: string;
   };
   services: {
     brand: string;
@@ -134,6 +160,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Treballs seleccionats",
       sections: { branding: "Branding", sports: "Esports", web: "Disseny web" },
       soon: "Aviat, nous projectes.",
+      view: "Vista",
+      viewGrid: "Graella",
+      viewList: "Llista",
     },
     about: { title: "Sobre mi", toolsTitle: "Eines" },
     projects: {
@@ -147,36 +176,71 @@ export const dictionaries: Record<Locale, Dictionary> = {
       clientPost: "Al del client",
       viewPost: "Veure publicació",
       updated: "Actualitzat",
+      palette: "Paleta",
+    },
+    studio: {
+      whatTitle: "Què faig",
+      whatLead: "Dono forma visual a marques, clubs i projectes perquè es reconeguin i es recordin.",
+      serviceBodies: {
+        brand: "Logotip, tipografia, paleta i normes d'ús: una identitat que funciona a tots els suports.",
+        sports: "Escuts, equipacions i cartells per a clubs, jugadors i creadors de contingut esportiu.",
+        editorial: "Publicacions, packaging i peces impreses amb una jerarquia clara i cuidada.",
+        web: "Webs i interfícies clares, ràpides i coherents amb la identitat de la marca.",
+      },
+      howTitle: "Com treballo",
+      howLead: "Treballo per projectes: m'expliques què necessites i ho porto fins al final.",
+      project: {
+        title: "Projecte puntual",
+        body: "Una identitat, un cartell o una peça concreta. Definim l'objectiu i el termini, i et lliuro els arxius llestos per fer servir.",
+        cta: "Parlem",
+      },
     },
     contact: {
       heading1: "Parlem",
       heading2: "Ara.",
-      intro:
-        "Tens un projecte al cap que necessita un enfocament visual diferent? Escriu-me i comencem a construir.",
+      intro: "Explica'm el teu projecte. Com més concret, millor: així et puc respondre amb una proposta.",
       locationLabel: "Ubicació actual",
+      directLabel: "O escriu-me directament",
       form: {
+        detailsTitle: "Detalls del projecte",
+        need: "Què necessites?",
+        deadline: "Per quan ho necessites?",
+        budget: "Pressupost aproximat",
+        selectPlaceholder: "Tria una opció",
+        storyTitle: "Explica-m'ho",
+        message: "Descripció",
+        messagePlaceholder: "Objectiu, públic, to, referències… el que tinguis clar.",
+        contactTitle: "Les teves dades",
         name: "Nom",
         namePlaceholder: "El teu nom complet",
         email: "Email",
         emailPlaceholder: "hola@exemple.com",
-        phone: "Telèfon",
+        company: "Empresa, club o agència (opcional)",
+        companyPlaceholder: "Nom de la marca o entitat",
+        phone: "Telèfon (opcional)",
         phonePlaceholder: "+34 600 000 000",
-        service: "Tipus de servei",
-        servicePlaceholder: "Selecciona un servei",
-        message: "Missatge (opcional)",
-        messagePlaceholder: "Explica'm el teu projecte...",
-        send: "Enviar",
+        options: {
+          need: {
+            brand: "Disseny de marca",
+            sports: "Disseny esportiu",
+            editorial: "Disseny editorial",
+            web: "Disseny web",
+            other: "Una altra cosa",
+          },
+          deadline: { lt2w: "Menys de 2 setmanes", w2to4: "2–4 setmanes", m1to2: "1–2 mesos", flexible: "Flexible" },
+          budget: { b1: "< 50 €", b2: "50 – 150 €", b3: "150 – 400 €", b4: "> 400 €", unknown: "Encara no ho sé" },
+        },
+        send: "Enviar el brief",
         sending: "Enviant...",
-        successTitle: "Missatge enviat!",
-        successBody: "Gràcies per escriure. Et respondré tan aviat com pugui.",
-        sendAnother: "Enviar un altre missatge",
+        successTitle: "Brief enviat!",
+        successBody: "Gràcies per explicar-me el projecte. Et respondré tan aviat com pugui.",
+        sendAnother: "Enviar un altre brief",
         consentPrefix: "En enviar el formulari acceptes la",
         consentLinkLabel: "política de privacitat",
         errors: {
           name: "Introdueix el teu nom.",
           email: "Introdueix un email vàlid.",
-          phone: "Introdueix un telèfon vàlid.",
-          service: "Selecciona un tipus de servei.",
+          need: "Tria què necessites.",
           generic: "No s'ha pogut enviar el missatge. Torna-ho a provar més tard.",
         },
       },
@@ -185,6 +249,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       heading: "Contacte",
       tagline:
         "Creant experiències visuals que desafien el convencional a través del disseny editorial contemporani.",
+      available: "Obert a nous projectes",
     },
     services: {
       brand: "Disseny de marca",
@@ -194,7 +259,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     consent: {
       message:
-        "Aquest lloc utilitza les dades que introdueixis al formulari de contacte (nom, email, telèfon i missatge) únicament per respondre la teva consulta.",
+        "Aquest lloc utilitza les dades que introdueixis al formulari de contacte (nom, email, empresa, telèfon, detalls del projecte i missatge) únicament per respondre la teva consulta.",
       accept: "D'acord",
       policyLabel: "Política de privacitat",
     },
@@ -203,7 +268,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       intro: "Aquesta pàgina explica quines dades es recullen en aquest lloc web i com s'utilitzen.",
       dataHeading: "Quines dades es recullen",
       dataBody:
-        "Només es recullen les dades que introdueixes voluntàriament al formulari de contacte: nom, email, telèfon, tipus de servei i, si ho indiques, un missatge. Aquest lloc no utilitza cookies de seguiment ni eines d'analítica.",
+        "Només es recullen les dades que introdueixes voluntàriament al formulari de contacte: nom, email, tipus de servei i, si ho indiques, empresa, telèfon, termini, pressupost aproximat i una descripció del projecte. Aquest lloc no utilitza cookies de seguiment ni eines d'analítica.",
       purposeHeading: "Amb quina finalitat",
       purposeBody:
         "Les dades s'utilitzen exclusivament per respondre't per email a la teva consulta. No s'utilitzen amb cap altra finalitat ni es conserven en cap base de dades.",
@@ -243,6 +308,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Trabajos seleccionados",
       sections: { branding: "Branding", sports: "Deportes", web: "Diseño web" },
       soon: "Próximamente, nuevos proyectos.",
+      view: "Vista",
+      viewGrid: "Cuadrícula",
+      viewList: "Lista",
     },
     about: { title: "Sobre mí", toolsTitle: "Herramientas" },
     projects: {
@@ -256,36 +324,71 @@ export const dictionaries: Record<Locale, Dictionary> = {
       clientPost: "En el del cliente",
       viewPost: "Ver publicación",
       updated: "Actualizado",
+      palette: "Paleta",
+    },
+    studio: {
+      whatTitle: "Qué hago",
+      whatLead: "Doy forma visual a marcas, clubes y proyectos para que se reconozcan y se recuerden.",
+      serviceBodies: {
+        brand: "Logotipo, tipografía, paleta y normas de uso: una identidad que funciona en todos los soportes.",
+        sports: "Escudos, equipaciones y carteles para clubes, jugadores y creadores de contenido deportivo.",
+        editorial: "Publicaciones, packaging y piezas impresas con una jerarquía clara y cuidada.",
+        web: "Webs e interfaces claras, rápidas y coherentes con la identidad de la marca.",
+      },
+      howTitle: "Cómo trabajo",
+      howLead: "Trabajo por proyectos: me cuentas qué necesitas y lo llevo hasta el final.",
+      project: {
+        title: "Proyecto puntual",
+        body: "Una identidad, un cartel o una pieza concreta. Definimos el objetivo y el plazo, y te entrego los archivos listos para usar.",
+        cta: "Hablemos",
+      },
     },
     contact: {
       heading1: "Hablemos",
       heading2: "Ahora.",
-      intro:
-        "¿Tienes un proyecto en mente que necesita un enfoque visual distintivo? Escríbeme y empecemos a construir.",
+      intro: "Cuéntame tu proyecto. Cuanto más concreto, mejor: así puedo responderte con una propuesta.",
       locationLabel: "Ubicación actual",
+      directLabel: "O escríbeme directamente",
       form: {
+        detailsTitle: "Detalles del proyecto",
+        need: "¿Qué necesitas?",
+        deadline: "¿Para cuándo lo necesitas?",
+        budget: "Presupuesto aproximado",
+        selectPlaceholder: "Elige una opción",
+        storyTitle: "Cuéntamelo",
+        message: "Descripción",
+        messagePlaceholder: "Objetivo, público, tono, referencias… lo que tengas claro.",
+        contactTitle: "Tus datos",
         name: "Nombre",
         namePlaceholder: "Tu nombre completo",
         email: "Email",
         emailPlaceholder: "hola@ejemplo.com",
-        phone: "Teléfono",
+        company: "Empresa, club o agencia (opcional)",
+        companyPlaceholder: "Nombre de la marca o entidad",
+        phone: "Teléfono (opcional)",
         phonePlaceholder: "+34 600 000 000",
-        service: "Tipo de servicio",
-        servicePlaceholder: "Selecciona un servicio",
-        message: "Mensaje (opcional)",
-        messagePlaceholder: "Cuéntame sobre tu proyecto...",
-        send: "Enviar",
+        options: {
+          need: {
+            brand: "Diseño de marca",
+            sports: "Diseño deportivo",
+            editorial: "Diseño editorial",
+            web: "Diseño web",
+            other: "Otra cosa",
+          },
+          deadline: { lt2w: "Menos de 2 semanas", w2to4: "2–4 semanas", m1to2: "1–2 meses", flexible: "Flexible" },
+          budget: { b1: "< 50 €", b2: "50 – 150 €", b3: "150 – 400 €", b4: "> 400 €", unknown: "Aún no lo sé" },
+        },
+        send: "Enviar el brief",
         sending: "Enviando...",
-        successTitle: "¡Mensaje enviado!",
-        successBody: "Gracias por escribir. Te responderé lo antes posible.",
-        sendAnother: "Enviar otro mensaje",
+        successTitle: "¡Brief enviado!",
+        successBody: "Gracias por contarme el proyecto. Te responderé lo antes posible.",
+        sendAnother: "Enviar otro brief",
         consentPrefix: "Al enviar el formulario aceptas la",
         consentLinkLabel: "política de privacidad",
         errors: {
           name: "Introduce tu nombre.",
           email: "Introduce un email válido.",
-          phone: "Introduce un teléfono válido.",
-          service: "Selecciona un tipo de servicio.",
+          need: "Elige qué necesitas.",
           generic: "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.",
         },
       },
@@ -294,6 +397,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       heading: "Contacto",
       tagline:
         "Creando experiencias visuales que desafían lo convencional a través del diseño editorial contemporáneo.",
+      available: "Abierto a nuevos proyectos",
     },
     services: {
       brand: "Diseño de marca",
@@ -303,7 +407,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     consent: {
       message:
-        "Este sitio utiliza los datos que introduzcas en el formulario de contacto (nombre, email, teléfono y mensaje) únicamente para responder a tu consulta.",
+        "Este sitio utiliza los datos que introduzcas en el formulario de contacto (nombre, email, empresa, teléfono, detalles del proyecto y mensaje) únicamente para responder a tu consulta.",
       accept: "De acuerdo",
       policyLabel: "Política de privacidad",
     },
@@ -312,7 +416,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       intro: "Esta página explica qué datos se recogen en este sitio web y cómo se utilizan.",
       dataHeading: "Qué datos se recogen",
       dataBody:
-        "Solo se recogen los datos que introduces voluntariamente en el formulario de contacto: nombre, email, teléfono, tipo de servicio y, si lo indicas, un mensaje. Este sitio no utiliza cookies de seguimiento ni herramientas de analítica.",
+        "Solo se recogen los datos que introduces voluntariamente en el formulario de contacto: nombre, email, tipo de servicio y, si lo indicas, empresa, teléfono, plazo, presupuesto aproximado y una descripción del proyecto. Este sitio no utiliza cookies de seguimiento ni herramientas de analítica.",
       purposeHeading: "Con qué finalidad",
       purposeBody:
         "Los datos se utilizan exclusivamente para responderte por email a tu consulta. No se utilizan con ninguna otra finalidad ni se conservan en ninguna base de datos.",
@@ -352,6 +456,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       title: "Selected work",
       sections: { branding: "Branding", sports: "Sports", web: "Web design" },
       soon: "Coming soon, new projects.",
+      view: "View",
+      viewGrid: "Grid",
+      viewList: "List",
     },
     about: { title: "About", toolsTitle: "Tools" },
     projects: {
@@ -365,43 +472,79 @@ export const dictionaries: Record<Locale, Dictionary> = {
       clientPost: "On the client's",
       viewPost: "View post",
       updated: "Updated",
+      palette: "Palette",
+    },
+    studio: {
+      whatTitle: "What I do",
+      whatLead: "I give brands, clubs and projects a visual form so they are recognised and remembered.",
+      serviceBodies: {
+        brand: "Logo, typography, palette and usage rules: an identity that works on every medium.",
+        sports: "Crests, kits and posters for clubs, players and sports content creators.",
+        editorial: "Publications, packaging and printed pieces with a clear, carefully built hierarchy.",
+        web: "Clear, fast websites and interfaces that stay true to the brand's identity.",
+      },
+      howTitle: "How I work",
+      howLead: "I work project by project: you tell me what you need and I see it through.",
+      project: {
+        title: "One-off project",
+        body: "An identity, a poster or a specific piece. We set the goal and the deadline, and I deliver files ready to use.",
+        cta: "Let's talk",
+      },
     },
     contact: {
       heading1: "Let's",
       heading2: "Talk.",
-      intro:
-        "Got a project in mind that needs a distinctive visual approach? Write to me and let's start building.",
-      locationLabel: "Current location",
+      intro: "Tell me about your project. The more specific, the better: that way I can reply with a proposal.",
+      locationLabel: "Currently based in",
+      directLabel: "Or write to me directly",
       form: {
+        detailsTitle: "Project details",
+        need: "What do you need?",
+        deadline: "When do you need it?",
+        budget: "Approximate budget",
+        selectPlaceholder: "Choose an option",
+        storyTitle: "Tell me more",
+        message: "Description",
+        messagePlaceholder: "Goal, audience, tone, references… whatever is clear to you.",
+        contactTitle: "Your details",
         name: "Name",
         namePlaceholder: "Your full name",
         email: "Email",
         emailPlaceholder: "hello@example.com",
-        phone: "Phone",
+        company: "Company, club or agency (optional)",
+        companyPlaceholder: "Name of the brand or organisation",
+        phone: "Phone (optional)",
         phonePlaceholder: "+34 600 000 000",
-        service: "Service type",
-        servicePlaceholder: "Select a service",
-        message: "Message (optional)",
-        messagePlaceholder: "Tell me about your project...",
-        send: "Send",
+        options: {
+          need: {
+            brand: "Brand design",
+            sports: "Sports design",
+            editorial: "Editorial design",
+            web: "Web design",
+            other: "Something else",
+          },
+          deadline: { lt2w: "Less than 2 weeks", w2to4: "2–4 weeks", m1to2: "1–2 months", flexible: "Flexible" },
+          budget: { b1: "< €50", b2: "€50 – 150", b3: "€150 – 400", b4: "> €400", unknown: "Not sure yet" },
+        },
+        send: "Send the brief",
         sending: "Sending...",
-        successTitle: "Message sent!",
-        successBody: "Thanks for writing. I'll get back to you as soon as possible.",
-        sendAnother: "Send another message",
-        consentPrefix: "By submitting this form you agree to the",
+        successTitle: "Brief sent!",
+        successBody: "Thanks for telling me about the project. I'll get back to you as soon as I can.",
+        sendAnother: "Send another brief",
+        consentPrefix: "By submitting the form you accept the",
         consentLinkLabel: "privacy policy",
         errors: {
           name: "Enter your name.",
           email: "Enter a valid email.",
-          phone: "Enter a valid phone number.",
-          service: "Select a service type.",
-          generic: "Couldn't send the message. Please try again later.",
+          need: "Choose what you need.",
+          generic: "The message could not be sent. Please try again later.",
         },
       },
     },
     footer: {
       heading: "Contact",
       tagline: "Creating visual experiences that challenge convention through contemporary editorial design.",
+      available: "Open to new projects",
     },
     services: {
       brand: "Brand design",
@@ -411,7 +554,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     consent: {
       message:
-        "This site uses the data you enter in the contact form (name, email, phone and message) solely to reply to your enquiry.",
+        "This site uses the data you enter in the contact form (name, email, company, phone, project details and message) only to reply to your enquiry.",
       accept: "Got it",
       policyLabel: "Privacy policy",
     },
@@ -420,7 +563,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       intro: "This page explains what data this website collects and how it's used.",
       dataHeading: "What data is collected",
       dataBody:
-        "Only the data you voluntarily enter in the contact form is collected: name, email, phone, service type and, if you include one, a message. This site does not use tracking cookies or analytics tools.",
+        "Only the data you voluntarily enter in the contact form is collected: name, email, type of service and, if you provide them, company, phone, deadline, approximate budget and a project description. This site does not use tracking cookies or analytics tools.",
       purposeHeading: "For what purpose",
       purposeBody:
         "The data is used exclusively to reply to your enquiry by email. It is not used for any other purpose and is not stored in any database.",

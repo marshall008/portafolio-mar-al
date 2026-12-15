@@ -21,21 +21,16 @@ export default function ProjectsSection({
     );
   }
 
-  // Same masonry columns and gutters as the photography gallery.
+  // One even grid, read left to right in the order given.
   return (
-    <div className="columns-1 sm:columns-2 lg:columns-3 gap-2 md:gap-3 px-edge-mobile md:px-edge-desktop">
+    <ul className="grid grid-cols-1 gap-3 px-edge-mobile sm:grid-cols-2 md:gap-4 md:px-edge-desktop lg:grid-cols-3">
       {projects.map((project, i) => (
-        <div key={project.slug} className="mb-8 md:mb-10 break-inside-avoid">
+        <li key={project.slug}>
           <Reveal delay={(i % 3) * 0.08}>
-            <ProjectCard
-              project={project}
-              locale={locale}
-              index={i}
-              viewMore={dict.projects.viewMore}
-            />
+            <ProjectCard project={project} locale={locale} viewMore={dict.projects.viewMore} />
           </Reveal>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
