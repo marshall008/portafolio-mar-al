@@ -36,15 +36,15 @@ export default function Hero({ about, locale }: { about: About; locale: Locale }
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <span
           className="glow-orb glow-orb--a"
-          style={{ width: "58vw", height: "58vw", top: "-14vw", right: "-12vw", background: "var(--glow-1)" }}
+          style={{ width: "58vw", height: "58vw", top: "-14vw", right: "-12vw", "--orb": "var(--glow-1)" } as React.CSSProperties}
         />
         <span
           className="glow-orb glow-orb--b"
-          style={{ width: "46vw", height: "46vw", bottom: "-16vw", left: "-10vw", background: "var(--glow-3)", opacity: 0.3 }}
+          style={{ width: "46vw", height: "46vw", bottom: "-16vw", left: "-10vw", "--orb": "var(--glow-3)", opacity: 0.3 } as React.CSSProperties}
         />
         <span
           className="glow-orb glow-orb--a"
-          style={{ width: "28vw", height: "28vw", top: "32%", left: "38%", background: "var(--glow-2)", opacity: 0.12 }}
+          style={{ width: "28vw", height: "28vw", top: "32%", left: "38%", "--orb": "var(--glow-2)", opacity: 0.12 } as React.CSSProperties}
         />
       </div>
 
@@ -86,7 +86,7 @@ export default function Hero({ about, locale }: { about: About; locale: Locale }
           </p>
           <Magnetic className="self-start md:self-auto">
           <span
-            className="glow-ring glow-ring--always rounded-full animate-fade-up"
+            className="glow-ring glow-ring--always inline-flex rounded-full animate-fade-up"
             style={{ animationDelay: "0.9s" }}
           >
             <Link

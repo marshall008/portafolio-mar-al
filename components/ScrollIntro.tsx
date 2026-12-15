@@ -59,6 +59,8 @@ export default function ScrollIntro({
   const hostRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
 
   // Client-side navigations don't re-run the boot script, so decide here too.
   useLayoutEffect(() => {
@@ -78,6 +80,7 @@ export default function ScrollIntro({
     return () => {
       delete root.dataset.intro;
       delete root.dataset.introDocked;
+      delete root.dataset.introUi;
     };
   }, []);
 
@@ -87,7 +90,9 @@ export default function ScrollIntro({
     const host = hostRef.current;
     const glow = glowRef.current;
     const hintEl = hintRef.current;
-    if (!track || !host || !glow || !hintEl || root.dataset.intro !== "scroll") return;
+    const bg = bgRef.current;
+    const heroEl = heroRef.current;
+    if (!track || !host || !glow || !hintEl || !bg || !heroEl || root.dataset.intro !== "scroll") return;
 
     let disposed = false;
     let raf = 0;
@@ -107,7 +112,16 @@ export default function ScrollIntro({
           alpha: true,
           powerPreference: "high-performance",
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        // Render cost scales with pixels: cap the ratio and keep the canvas under ~2.4 MP.
+        const PIXEL_BUDGET = 2.4e6;
+        let quality = 1; // lowered automatically if frames run long
+        const applyPixelRatio = () => {
+          const w = host.clientWidth || window.innerWidth;
+          const h = host.clientHeight || window.innerHeight;
+          const fit = Math.sqrt(PIXEL_BUDGET / (w * h));
+          renderer.setPixelRatio(Math.max(0.6, Math.min(window.devicePixelRatio, 1.5, fit) * quality));
+        };
+        applyPixelRatio();
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.NeutralToneMapping;
         renderer.toneMappingExposure = 0.95;
@@ -157,7 +171,7 @@ export default function ScrollIntro({
             bevelEnabled: true,
             bevelThickness: 16,
             bevelSize: 11,
-            bevelSegments: 5,
+            bevelSegments: 2,
             curveSegments: 16,
           });
           const mat = new THREE.MeshPhysicalMaterial({
@@ -202,6 +216,7 @@ export default function ScrollIntro({
         const resize = () => {
           const w = host.clientWidth || window.innerWidth;
           const h = host.clientHeight || window.innerHeight;
+          applyPixelRatio();
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           const aspect = w / h;
@@ -244,28 +259,46 @@ export default function ScrollIntro({
         computeDock();
         const onResize = () => {
           resize();
+          measureTrack();
           computeDock();
         };
         window.removeEventListener("resize", resize);
         window.addEventListener("resize", onResize);
 
         // --- Scroll-driven timeline ----------------------------------------------------
-        const readProgress = () => {
-          const total = track.offsetHeight - window.innerHeight;
-          if (total <= 0) return 1;
-          return clamp01(-track.getBoundingClientRect().top / total);
+        let trackTop = 0;
+        let trackTotal = 1;
+        const measureTrack = () => {
+          trackTop = track.getBoundingClientRect().top + window.scrollY;
+          trackTotal = track.offsetHeight - window.innerHeight;
         };
-        let target = readProgress();
-        let p = target;
+        measureTrack();
+        const readProgress = () =>
+          trackTotal <= 0 ? 1 : clamp01((window.scrollY - trackTop) / trackTotal);
+        let p = readProgress();
+        let heroHidden = false;
+        let uiShown = false;
+        let slow = 0;
+        let lastNow = performance.now();
         let docked = false;
         let seenMarked = false;
         const t0 = performance.now();
 
         const tick = (now: number) => {
           const t = now - t0;
-          target = readProgress();
-          p = lerp(p, target, 0.14);
-          if (Math.abs(p - target) < 0.0004) p = target;
+          // Smooth scrolling (Lenis) already eases the scroll position: follow it directly.
+          p = readProgress();
+
+          // If frames keep running long, trade resolution for smoothness.
+          const dt = now - lastNow;
+          lastNow = now;
+          slow = dt > 26 ? slow + 1 : Math.max(0, slow - 1);
+          if (slow > 20 && quality > 0.5) {
+            quality -= 0.15;
+            slow = 0;
+            applyPixelRatio();
+            renderer.setSize(host.clientWidth, host.clientHeight, false);
+          }
 
           const enter = clamp01(p / SPIN_END);
           const eased = easeOutCubic(enter);
@@ -292,12 +325,26 @@ export default function ScrollIntro({
           pivot.position.set(px, py, lerp(-5, 0, eased));
           pivot.scale.setScalar(scale);
 
-          host.style.backgroundColor = `rgba(15,14,14,${curtain})`;
+          bg.style.opacity = String(curtain);
           host.style.pointerEvents = curtain > 0.5 ? "auto" : "none";
           glow.style.opacity = String(
             (0.35 + 0.65 * enter) * (0.85 + 0.15 * Math.sin(t / 500)) * curtain
           );
           hintEl.style.opacity = String(1 - clamp01(p / 0.07));
+
+          // While the curtain is opaque the hero can't be seen: don't paint it at all.
+          const hideHero = curtain > 0.995;
+          if (hideHero !== heroHidden) {
+            heroHidden = hideHero;
+            heroEl.style.visibility = hideHero ? "hidden" : "visible";
+          }
+          // Navigation fades in as the curtain lifts.
+          const showUi = p >= 0.78;
+          if (showUi !== uiShown) {
+            uiShown = showUi;
+            if (showUi) root.dataset.introUi = "";
+            else delete root.dataset.introUi;
+          }
 
           // Hand over to the real header logo once the monogram has docked.
           const nowDocked = p >= DOCKED;
@@ -341,6 +388,8 @@ export default function ScrollIntro({
         // No WebGL (or the chunk failed to load): fall back to a plain hero.
         delete root.dataset.intro;
         delete root.dataset.introDocked;
+        delete root.dataset.introUi;
+        if (heroEl) heroEl.style.visibility = "visible";
       }
     })();
 
@@ -354,20 +403,23 @@ export default function ScrollIntro({
   return (
     <div ref={trackRef} className="scroll-intro-track">
       <div className="scroll-intro-stage">
-        {children}
+        <div ref={heroRef}>{children}</div>
         <div
           ref={hostRef}
           aria-hidden="true"
           className="scroll-intro-curtain"
-          style={{ backgroundColor: "#0f0e0e" }}
         >
           <div
+            ref={bgRef}
+            className="absolute inset-0 will-change-[opacity]"
+            style={{ backgroundColor: "#0f0e0e" }}
+          />
+          <div
             ref={glowRef}
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[95vmin] w-[95vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[95vmin] w-[95vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 will-change-[opacity]"
             style={{
               background:
-                "radial-gradient(closest-side, rgba(238,124,127,0.45), rgba(185,164,255,0.2) 48%, transparent 72%)",
-              filter: "blur(30px)",
+                "radial-gradient(closest-side, rgba(238,124,127,0.5), rgba(185,164,255,0.22) 50%, transparent 74%)",
             }}
           />
           <div

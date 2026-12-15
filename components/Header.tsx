@@ -50,7 +50,7 @@ export default function Header({
         <LogoMark variant="color" className="h-10 w-auto drop-shadow-[0_0_14px_rgba(238,124,127,0.45)]" />
       </Link>
 
-      <nav className="hidden md:flex fixed left-1/2 top-4 z-50 -translate-x-1/2 items-center gap-1 rounded-full glass px-2 py-1.5">
+      <nav data-intro-hide className="hidden md:flex fixed left-1/2 top-4 z-50 -translate-x-1/2 items-center gap-1 rounded-full glass px-2 py-1.5">
         {links.map((link) => (
           <Link
             key={link.href}
@@ -66,12 +66,13 @@ export default function Header({
         ))}
       </nav>
 
-      <div className="hidden md:block fixed right-edge-desktop top-6 z-50 text-white mix-blend-difference">
+      <div data-intro-hide className="hidden md:block fixed right-edge-desktop top-6 z-50 text-white mix-blend-difference">
         <LanguageSwitcher locale={locale} />
       </div>
 
       <button
         type="button"
+        data-intro-hide
         className="md:hidden fixed right-3 top-4 z-50 p-2 text-white mix-blend-difference"
         aria-label={open ? dict.nav.close : dict.nav.menu}
         onClick={() => setOpen((v) => !v)}
