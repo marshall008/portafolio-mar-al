@@ -50,9 +50,16 @@ export type GalleryImage = {
   caption?: string;
 };
 
+export type ProjectVideo = {
+  src: string;
+  poster?: string;
+};
+
 export type Project = ProjectMeta & {
   contentHtml: string;
   gallery: GalleryImage[];
+  /** Optional hero video shown above the gallery. */
+  video?: ProjectVideo;
 };
 
 export function getAbout(locale: Locale): About {
@@ -128,5 +135,9 @@ export async function getProjectBySlug(locale: Locale, slug: string): Promise<Pr
     ...readProjectMeta(locale, `${slug}.md`),
     contentHtml: processed.toString(),
     gallery: Array.isArray(data.gallery) ? (data.gallery as GalleryImage[]) : [],
+    video:
+      data.video && typeof data.video.src === "string"
+        ? { src: data.video.src, poster: data.video.poster }
+        : undefined,
   };
 }

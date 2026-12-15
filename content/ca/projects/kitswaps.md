@@ -2,7 +2,7 @@
 title: "Kitswaps"
 category: ""
 section: "sports"
-tags: []
+tags: ["Kitswaps", "Retoc", "Futbol", "Samarretes"]
 coverImage: "/images/projects/kitswaps/felix.jpg"
 year: 2026
 client: ""

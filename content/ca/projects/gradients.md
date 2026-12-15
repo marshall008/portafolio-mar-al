@@ -2,7 +2,7 @@
 title: "Gradients"
 category: ""
 section: "sports"
-tags: []
+tags: ["Cartells", "Dúotò", "Futbol", "Moviment"]
 coverImage: "/images/projects/gradients/cover.jpg"
 year: 2026
 client: ""

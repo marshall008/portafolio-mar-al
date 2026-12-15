@@ -2,7 +2,7 @@
 title: "Matchday"
 category: ""
 section: "sports"
-tags: []
+tags: ["Carteles", "Matchday", "Fútbol", "Tipografía"]
 coverImage: "/images/projects/matchday/lamine-matchday.jpg"
 year: 2026
 client: ""

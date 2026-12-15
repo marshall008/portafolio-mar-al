@@ -315,6 +315,20 @@ html.has-custom-cursor [data-cursor] {
   opacity: 0.65;
 }
 
+/* Quieter always-on variant for small chips; brightens on hover. */
+.glow-ring--soft::before {
+  opacity: 0.55;
+}
+.glow-ring--soft::after {
+  opacity: 0.3;
+}
+.glow-ring--soft:hover::before {
+  opacity: 1;
+}
+.glow-ring--soft:hover::after {
+  opacity: 0.65;
+}
+
 /* A soft spotlight that follows the pointer inside the element. */
 [data-glow] {
   position: relative;

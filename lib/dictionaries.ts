@@ -38,6 +38,11 @@ export type Dictionary = {
     backToProjects: string;
     client: string;
     year: string;
+    impact: string;
+    ownPost: string;
+    clientPost: string;
+    viewPost: string;
+    updated: string;
   };
   contact: {
     heading1: string;
@@ -137,6 +142,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToProjects: "Tornar als treballs",
       client: "Client",
       year: "Any",
+      impact: "Impacte",
+      ownPost: "Al meu Instagram",
+      clientPost: "Al del client",
+      viewPost: "Veure publicació",
+      updated: "Actualitzat",
     },
     contact: {
       heading1: "Parlem",
@@ -241,6 +251,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToProjects: "Volver a los trabajos",
       client: "Cliente",
       year: "Año",
+      impact: "Impacto",
+      ownPost: "En mi Instagram",
+      clientPost: "En el del cliente",
+      viewPost: "Ver publicación",
+      updated: "Actualizado",
     },
     contact: {
       heading1: "Hablemos",
@@ -345,6 +360,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToProjects: "Back to work",
       client: "Client",
       year: "Year",
+      impact: "Impact",
+      ownPost: "On my Instagram",
+      clientPost: "On the client's",
+      viewPost: "View post",
+      updated: "Updated",
     },
     contact: {
       heading1: "Let's",

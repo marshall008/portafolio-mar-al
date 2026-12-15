@@ -2,7 +2,7 @@
 title: "Nomently"
 category: ""
 section: "web"
-tags: []
+tags: ["Diseño web", "UI", "Landing page", "Producto digital"]
 coverImage: "/images/projects/nomently/cover.jpg"
 year: 2026
 client: ""

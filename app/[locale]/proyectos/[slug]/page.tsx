@@ -3,11 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjectSlugs, getAbout } from "@/lib/content";
+import { getSocialPosts } from "@/lib/social";
 import { getDictionary } from "@/lib/dictionaries";
 import { locales, isLocale, defaultLocale, type Locale } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ArrowRightIcon } from "@/components/Icons";
+import TagChips from "@/components/TagChips";
+import ProjectImpact from "@/components/ProjectImpact";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -58,18 +61,7 @@ export default async function ProjectPage({
             {dict.projects.backToProjects}
           </Link>
 
-          {project.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-white/25 px-3 py-1 font-label text-[11px] uppercase text-on-surface-variant"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+          <TagChips tags={project.tags} />
 
           <h1 className="font-display font-black uppercase leading-[0.85] text-[length:clamp(3rem,10vw,9rem)] mb-8">
             {project.title}
@@ -87,20 +79,38 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <div
-          className={`w-full aspect-[4/3] md:aspect-[21/9] relative ${
-            isPng(project.coverImage) ? "bg-[#efece9]" : "bg-surface-container"
-          }`}
-        >
-          <Image
-            src={project.coverImage}
-            alt={project.title}
-            fill
-            className="object-contain p-10 md:p-16"
-            sizes="100vw"
-            priority
-          />
-        </div>
+        {project.video ? (
+          <div className="w-full px-edge-mobile md:px-edge-desktop">
+            <video
+              src={project.video.src}
+              poster={project.video.poster}
+              className="w-full h-auto rounded-2xl bg-surface-container"
+              controls
+              muted
+              loop
+              autoPlay
+              playsInline
+              preload="metadata"
+            />
+          </div>
+        ) : (
+          <div
+            className={`w-full aspect-[4/3] md:aspect-[21/9] relative ${
+              isPng(project.coverImage) ? "bg-[#efece9]" : "bg-surface-container"
+            }`}
+          >
+            <Image
+              src={project.coverImage}
+              alt={project.title}
+              fill
+              className="object-contain p-10 md:p-16"
+              sizes="100vw"
+              priority
+            />
+          </div>
+        )}
+
+        <ProjectImpact posts={getSocialPosts(slug)} locale={locale} dict={dict} />
 
         {project.contentHtml.trim() && (
           <section className="w-full px-edge-mobile md:px-edge-desktop py-16 md:py-24 max-w-3xl">

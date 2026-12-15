@@ -2,7 +2,7 @@
 title: "Portfolio"
 category: ""
 section: "web"
-tags: []
+tags: ["Disseny web", "Portfoli", "UI", "Interacció"]
 coverImage: "/images/projects/portfolio/cover.jpg"
 year: 2026
 client: ""
