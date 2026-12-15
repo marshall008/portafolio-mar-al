@@ -1,37 +1,45 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Dark theme: near-black surfaces, one acid-yellow accent (--color-primary). */
+/* Dark theme in the logo's own palette: warm black surfaces, coral accent
+ * (--color-primary) and cream highlight (--color-secondary). Swap these tokens
+ * to re-skin the whole site. */
 :root {
-  --color-primary: #dcff50;
-  --color-primary-container: #c4ec2a;
-  --color-primary-dim: #eaff9a;
-  --color-on-primary: #0a0a0a;
+  --color-primary: #ee7c7f;
+  --color-primary-container: #e06a6e;
+  --color-primary-dim: #f5a3a5;
+  --color-on-primary: #1a0d0e;
 
-  --color-secondary: #f5f5f4;
-  --color-secondary-container: #e7e5e4;
-  --color-secondary-dim: #a8a29e;
-  --color-on-secondary: #040405;
+  --color-secondary: #fff7bb;
+  --color-secondary-container: #f3e9a8;
+  --color-secondary-dim: #c9c28d;
+  --color-on-secondary: #1b1a10;
 
-  --color-surface: #040405;
-  --color-surface-bright: #040405;
-  --color-surface-container: #101012;
-  --color-surface-container-low: #0a0a0c;
-  --color-surface-container-high: #17171a;
-  --color-surface-dim: #55555b;
+  --color-surface: #0f0e0e;
+  --color-surface-bright: #0f0e0e;
+  --color-surface-container: #181615;
+  --color-surface-container-low: #131110;
+  --color-surface-container-high: #211e1d;
+  --color-surface-dim: #5a5551;
   --color-surface-lowest: #000000;
 
-  --color-on-surface: #f5f5f4;
-  --color-on-surface-variant: #a1a1a6;
-  --color-outline: #6b6b72;
-  --color-outline-variant: #2a2a2e;
+  --color-on-surface: #f6f1ea;
+  --color-on-surface-variant: #a9a29b;
+  --color-outline: #706a65;
+  --color-outline-variant: #2c2927;
 
-  --color-inverse-surface: #f5f5f4;
-  --color-inverse-on-surface: #040405;
+  --color-inverse-surface: #f6f1ea;
+  --color-inverse-on-surface: #0f0e0e;
 
   --color-error: #ff6b6b;
   --color-error-container: #3a1212;
-  --color-on-error: #040405;
+  --color-on-error: #0f0e0e;
+
+  /* Glow palette: the logo's coral and cream plus two soft complements. */
+  --glow-1: #ee7c7f;
+  --glow-2: #fff7bb;
+  --glow-3: #b9a4ff;
+  --glow-4: #7cc4ff;
 }
 
 @theme inline {
@@ -66,29 +74,29 @@
   --color-on-error: var(--color-on-error);
 
   /* Typography */
-  --font-display: var(--font-chivo), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  --font-label: var(--font-jbmono), monospace;
+  --font-display: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --font-label: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
 
   --text-display-2xl: 160px;
   --text-display-2xl--line-height: 140px;
   --text-display-2xl--letter-spacing: -0.03em;
-  --text-display-2xl--font-weight: 900;
+  --text-display-2xl--font-weight: 700;
 
   --text-display-xl: 120px;
   --text-display-xl--line-height: 110px;
   --text-display-xl--letter-spacing: -0.03em;
-  --text-display-xl--font-weight: 900;
+  --text-display-xl--font-weight: 700;
 
   --text-display-lg: 80px;
   --text-display-lg--line-height: 80px;
   --text-display-lg--letter-spacing: -0.02em;
-  --text-display-lg--font-weight: 900;
+  --text-display-lg--font-weight: 700;
 
   --text-headline: 48px;
   --text-headline--line-height: 52px;
   --text-headline--letter-spacing: -0.02em;
-  --text-headline--font-weight: 900;
+  --text-headline--font-weight: 700;
 
   --text-body-lg: 20px;
   --text-body-lg--line-height: 1.6;
@@ -192,5 +200,207 @@ html.has-custom-cursor [data-cursor] {
   .animate-line-up,
   .animate-marquee {
     animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Typography: Helvetica Neue reads best tight at display sizes.       */
+/* ------------------------------------------------------------------ */
+.font-display {
+  letter-spacing: -0.045em;
+  font-feature-settings: "kern", "liga";
+}
+.font-label {
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Glow (Apple-Intelligence style): soft multicolour halos.            */
+/* ------------------------------------------------------------------ */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+@keyframes orb-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -4vh, 0) scale(1.15); }
+}
+@keyframes orb-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50% { transform: translate3d(-7vw, 5vh, 0) scale(0.95); }
+}
+
+/* Ambient blurred colour blobs behind a section. */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.42;
+  pointer-events: none;
+  will-change: transform;
+}
+.glow-orb--a { animation: orb-drift-a 16s ease-in-out infinite; }
+.glow-orb--b { animation: orb-drift-b 19s ease-in-out infinite; }
+
+/* Text that emits light. */
+.glow-text {
+  text-shadow:
+    0 0 24px color-mix(in srgb, var(--glow-1) 55%, transparent),
+    0 0 80px color-mix(in srgb, var(--glow-1) 30%, transparent);
+}
+
+/* Gradient text that shifts across the glow palette. */
+.glow-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--glow-2) 0%,
+    var(--glow-1) 35%,
+    var(--glow-3) 70%,
+    var(--glow-4) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glow-shift 8s ease-in-out infinite alternate;
+}
+@keyframes glow-shift {
+  to { background-position: 100% 0; }
+}
+
+/* A rotating, blurred multicolour ring around an element (hover or always). */
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+}
+.glow-ring::before,
+.glow-ring::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    var(--glow-1),
+    var(--glow-2),
+    var(--glow-3),
+    var(--glow-4),
+    var(--glow-1)
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: glow-spin 5s linear infinite;
+}
+.glow-ring::after {
+  filter: blur(22px);
+  inset: -6px;
+}
+.glow-ring:hover::before,
+.glow-ring:focus-visible::before,
+.glow-ring--always::before {
+  opacity: 1;
+}
+.glow-ring:hover::after,
+.glow-ring:focus-visible::after,
+.glow-ring--always::after {
+  opacity: 0.65;
+}
+
+/* A soft spotlight that follows the pointer inside the element. */
+[data-glow] {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+[data-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow-1) 22%, transparent),
+    color-mix(in srgb, var(--glow-3) 10%, transparent) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+}
+[data-glow]:hover::after {
+  opacity: 1;
+}
+
+/* Frosted-glass surface used by the navigation. */
+.glass {
+  background: color-mix(in srgb, var(--color-surface-container) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal                                                       */
+/* ------------------------------------------------------------------ */
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Intro: hold the page's entrance animations until the 3D intro ends. */
+/* ------------------------------------------------------------------ */
+#intro {
+  display: none;
+}
+html[data-intro="playing"] #intro,
+html[data-intro="exiting"] #intro {
+  display: block;
+}
+/* The header logo stays hidden until the 3D one has docked onto it. */
+html[data-intro="playing"] [data-logo-target],
+html[data-intro="exiting"] [data-logo-target] {
+  opacity: 0;
+}
+html[data-intro="playing"] .animate-line-up,
+html[data-intro="playing"] .animate-fade-up {
+  animation-play-state: paused;
+}
+html[data-intro="playing"] {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .glow-orb,
+  .glow-gradient-text,
+  .glow-ring::before,
+  .glow-ring::after {
+    animation: none;
+  }
+  #intro {
+    display: none !important;
   }
 }

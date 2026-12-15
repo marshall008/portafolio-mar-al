@@ -9,6 +9,5 @@ client: ""
 order: 8
 summary: "Kitswaps de jugadors."
 gallery:
-  - src: "/images/projects/kitswaps/xavi.jpg"
   - src: "/images/projects/kitswaps/fati.jpg"
 ---

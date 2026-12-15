@@ -39,8 +39,10 @@ export default function ProjectCard({
         </span>
       </div>
 
+      <div className="glow-ring rounded-2xl">
       <div
-        className={`relative w-full overflow-hidden ${ASPECTS[index % ASPECTS.length]} ${
+        data-glow
+        className={`relative w-full overflow-hidden rounded-2xl ${ASPECTS[index % ASPECTS.length]} ${
           isPng ? "bg-[#efece9]" : "bg-surface-container"
         }`}
       >
@@ -62,6 +64,7 @@ export default function ProjectCard({
             sizes="(min-width: 768px) 33vw, 100vw"
           />
         )}
+      </div>
       </div>
     </Link>
   );

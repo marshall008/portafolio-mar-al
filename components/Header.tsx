@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, CloseIcon } from "./Icons";
 import LanguageSwitcher from "./LanguageSwitcher";
+import LogoMark from "./LogoMark";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 
@@ -43,12 +44,13 @@ export default function Header({
         href={base}
         aria-label={name}
         onClick={() => setOpen(false)}
-        className="fixed left-edge-mobile md:left-edge-desktop top-5 z-50 font-display text-2xl font-black leading-none text-white mix-blend-difference"
+        data-logo-target
+        className="fixed left-edge-mobile md:left-edge-desktop top-4 z-50 block h-10 w-auto transition-transform duration-300 hover:scale-110"
       >
-        MG.
+        <LogoMark variant="color" className="h-10 w-auto drop-shadow-[0_0_14px_rgba(238,124,127,0.45)]" />
       </Link>
 
-      <nav className="hidden md:flex fixed left-1/2 top-4 z-50 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-black/80 px-2 py-1.5">
+      <nav className="hidden md:flex fixed left-1/2 top-4 z-50 -translate-x-1/2 items-center gap-1 rounded-full glass px-2 py-1.5">
         {links.map((link) => (
           <Link
             key={link.href}
