@@ -112,16 +112,7 @@ export default function ScrollIntro({
           alpha: true,
           powerPreference: "high-performance",
         });
-        // Render cost scales with pixels: cap the ratio and keep the canvas under ~2.4 MP.
-        const PIXEL_BUDGET = 2.4e6;
-        let quality = 1; // lowered automatically if frames run long
-        const applyPixelRatio = () => {
-          const w = host.clientWidth || window.innerWidth;
-          const h = host.clientHeight || window.innerHeight;
-          const fit = Math.sqrt(PIXEL_BUDGET / (w * h));
-          renderer.setPixelRatio(Math.max(0.6, Math.min(window.devicePixelRatio, 1.5, fit) * quality));
-        };
-        applyPixelRatio();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.NeutralToneMapping;
         renderer.toneMappingExposure = 0.95;
@@ -171,7 +162,7 @@ export default function ScrollIntro({
             bevelEnabled: true,
             bevelThickness: 16,
             bevelSize: 11,
-            bevelSegments: 2,
+            bevelSegments: 5,
             curveSegments: 16,
           });
           const mat = new THREE.MeshPhysicalMaterial({
@@ -216,7 +207,6 @@ export default function ScrollIntro({
         const resize = () => {
           const w = host.clientWidth || window.innerWidth;
           const h = host.clientHeight || window.innerHeight;
-          applyPixelRatio();
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           const aspect = w / h;
@@ -278,8 +268,6 @@ export default function ScrollIntro({
         let p = readProgress();
         let heroHidden = false;
         let uiShown = false;
-        let slow = 0;
-        let lastNow = performance.now();
         let docked = false;
         let seenMarked = false;
         const t0 = performance.now();
@@ -288,17 +276,6 @@ export default function ScrollIntro({
           const t = now - t0;
           // Smooth scrolling (Lenis) already eases the scroll position: follow it directly.
           p = readProgress();
-
-          // If frames keep running long, trade resolution for smoothness.
-          const dt = now - lastNow;
-          lastNow = now;
-          slow = dt > 26 ? slow + 1 : Math.max(0, slow - 1);
-          if (slow > 20 && quality > 0.5) {
-            quality -= 0.15;
-            slow = 0;
-            applyPixelRatio();
-            renderer.setSize(host.clientWidth, host.clientHeight, false);
-          }
 
           const enter = clamp01(p / SPIN_END);
           const eased = easeOutCubic(enter);
