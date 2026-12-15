@@ -15,9 +15,9 @@ export default function ContactSection({
   return (
     <section className="w-full px-edge-mobile md:px-edge-desktop pt-32 md:pt-44 pb-24 md:pb-32">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-gutter">
-        <div className="md:col-span-6 flex flex-col justify-between gap-12">
+        <div className="min-w-0 md:col-span-6 flex flex-col justify-between gap-12">
           <div>
-            <h1 className="font-display font-black uppercase leading-[0.85] text-[length:clamp(3.5rem,10vw,9rem)] mb-8">
+            <h1 className="font-display font-black uppercase leading-[0.85] text-[length:clamp(2.75rem,13vw,5.5rem)] md:text-[length:clamp(3rem,6vw,8.5rem)] break-words mb-8">
               {dict.contact.heading1}
               <br />
               <span className="text-primary">{dict.contact.heading2}</span>
@@ -47,7 +47,7 @@ export default function ContactSection({
           </div>
         </div>
 
-        <div className="md:col-span-6">
+        <div className="min-w-0 md:col-span-6">
           <ContactForm dict={dict} locale={locale} />
         </div>
       </div>

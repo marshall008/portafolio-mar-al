@@ -97,25 +97,32 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
 
   if (status === "success") {
     return (
-      <div className="bg-surface-container border border-white/10 p-6 md:p-10 text-on-surface flex flex-col gap-4">
-        <h3 className="font-display text-3xl uppercase text-primary">{t.successTitle}</h3>
-        <p className="font-body text-body-md text-on-surface-variant">{t.successBody}</p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-4 self-start font-label text-label uppercase text-primary border-b-2 border-primary pb-1 hover:text-on-surface hover:border-on-surface transition-all"
+      <div className="glow-ring glow-ring--soft rounded-2xl">
+        <div
+          data-glow
+          className="rounded-2xl bg-surface-container p-6 md:p-10 text-on-surface flex flex-col gap-4"
         >
-          {t.sendAnother}
-        </button>
+          <h3 className="font-display text-3xl uppercase text-primary">{t.successTitle}</h3>
+          <p className="font-body text-body-md text-on-surface-variant">{t.successBody}</p>
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="mt-4 self-start font-label text-label uppercase text-primary border-b-2 border-primary pb-1 hover:text-on-surface hover:border-on-surface transition-all"
+          >
+            {t.sendAnother}
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
+    <div className="glow-ring glow-ring--soft rounded-2xl">
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-surface-container border border-white/10 p-6 md:p-10 text-on-surface flex flex-col gap-10 md:gap-12"
+      data-glow
+      className="rounded-2xl bg-surface-container p-6 md:p-10 text-on-surface flex flex-col gap-10 md:gap-12"
     >
       <input
         type="text"
@@ -280,12 +287,13 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
       <button
         type="submit"
         disabled={status === "loading"}
-        className="bg-primary text-on-primary hover:bg-on-surface font-display font-black text-2xl md:text-3xl uppercase py-5 md:py-6 px-8 transition-colors duration-300 flex justify-between items-center w-full group disabled:opacity-60"
+        className="rounded-full bg-primary text-on-primary hover:bg-secondary font-display font-black text-2xl md:text-3xl uppercase py-5 md:py-6 px-8 transition-colors duration-300 flex justify-between items-center w-full group disabled:opacity-60"
       >
         {status === "loading" ? t.sending : t.send}
         <ArrowRightIcon className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
       </button>
     </form>
+    </div>
   );
 }
 
