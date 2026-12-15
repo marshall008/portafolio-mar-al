@@ -15,6 +15,7 @@ export type Dictionary = {
     featured: string;
     viewAll: string;
     viewPhotos: string;
+    scrollHint: string;
   };
   photography: {
     title: string;
@@ -64,22 +65,21 @@ export type Dictionary = {
     locationLabel: string;
     directLabel: string;
     form: {
-      detailsTitle: string;
-      need: string;
-      deadline: string;
-      budget: string;
-      selectPlaceholder: string;
-      storyTitle: string;
-      message: string;
-      messagePlaceholder: string;
-      contactTitle: string;
-      name: string;
+      greeting: string;
       namePlaceholder: string;
-      email: string;
-      emailPlaceholder: string;
-      company: string;
+      companyLead: string;
       companyPlaceholder: string;
-      phone: string;
+      needLead: string;
+      needPlaceholder: string;
+      deadlineLead: string;
+      deadlinePlaceholder: string;
+      budgetLead: string;
+      budgetPlaceholder: string;
+      messageLead: string;
+      messagePlaceholder: string;
+      contactLead: string;
+      emailPlaceholder: string;
+      phoneLead: string;
       phonePlaceholder: string;
       options: {
         need: Record<NeedKey, string>;
@@ -147,6 +147,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       featured: "Treballs destacats",
       viewAll: "Veure tots els treballs",
       viewPhotos: "Veure tota la fotografia",
+      scrollHint: "Fes scroll",
     },
     photography: {
       title: "Fotografia",
@@ -198,43 +199,36 @@ export const dictionaries: Record<Locale, Dictionary> = {
     contact: {
       heading1: "Parlem",
       heading2: "Ara.",
-      intro: "Explica'm el teu projecte. Com més concret, millor: així et puc respondre amb una proposta.",
+      intro: "Omple la frase amb el teu projecte i m'arribarà directament.",
       locationLabel: "Ubicació actual",
       directLabel: "O escriu-me directament",
       form: {
-        detailsTitle: "Detalls del projecte",
-        need: "Què necessites?",
-        deadline: "Per quan ho necessites?",
-        budget: "Pressupost aproximat",
-        selectPlaceholder: "Tria una opció",
-        storyTitle: "Explica-m'ho",
-        message: "Descripció",
-        messagePlaceholder: "Objectiu, públic, to, referències… el que tinguis clar.",
-        contactTitle: "Les teves dades",
-        name: "Nom",
-        namePlaceholder: "El teu nom complet",
-        email: "Email",
-        emailPlaceholder: "hola@exemple.com",
-        company: "Empresa, club o agència (opcional)",
-        companyPlaceholder: "Nom de la marca o entitat",
-        phone: "Telèfon (opcional)",
-        phonePlaceholder: "+34 600 000 000",
+        greeting: "Hola Marçal, sóc",
+        namePlaceholder: "el teu nom",
+        companyLead: "i vinc de",
+        companyPlaceholder: "la teva marca (opcional)",
+        needLead: "Necessito",
+        needPlaceholder: "tria una opció",
+        deadlineLead: "i ho necessitaria",
+        deadlinePlaceholder: "tria el termini",
+        budgetLead: "Sobre el pressupost:",
+        budgetPlaceholder: "tria un marge",
+        messageLead: "Això és el que tinc al cap:",
+        messagePlaceholder: "Explica-m'ho amb les teves paraules: idees, referents, colors, què t'agrada i què no…",
+        contactLead: "Pots respondre'm a",
+        emailPlaceholder: "el teu correu",
+        phoneLead: "o trucar-me al",
+        phonePlaceholder: "telèfon (opcional)",
         options: {
-          need: {
-            brand: "Disseny de marca",
-            sports: "Disseny esportiu",
-            editorial: "Disseny editorial",
-            web: "Disseny web",
-            other: "Una altra cosa",
-          },
-          deadline: { lt2w: "Menys de 2 setmanes", w2to4: "2–4 setmanes", m1to2: "1–2 mesos", flexible: "Flexible" },
-          budget: { b1: "< 50 €", b2: "50 – 150 €", b3: "150 – 400 €", b4: "> 400 €", unknown: "Encara no ho sé" },
+          need: { brand: "disseny de marca", sports: "disseny esportiu", editorial: "disseny editorial", web: "disseny web", other: "una altra cosa" },
+          deadline: { lt2w: "en menys de 2 setmanes", w2to4: "en 2–4 setmanes", m1to2: "en 1–2 mesos", flexible: "sense pressa" },
+          budget: { b1: "menys de 50 €", b2: "entre 50 i 150 €", b3: "entre 150 i 400 €", b4: "més de 400 €", unknown: "encara no ho sé" },
         },
-        send: "Enviar el brief",
+        send: "Enviar",
         sending: "Enviant...",
-        successTitle: "Brief enviat!",
+        successTitle: "Rebut!",
         successBody: "Gràcies per explicar-me el projecte. Et respondré tan aviat com pugui.",
-        sendAnother: "Enviar un altre brief",
+        sendAnother: "Enviar un altre missatge",
         consentPrefix: "En enviar el formulari acceptes la",
         consentLinkLabel: "política de privacitat",
         errors: {
@@ -295,6 +289,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       featured: "Trabajos destacados",
       viewAll: "Ver todos los trabajos",
       viewPhotos: "Ver toda la fotografía",
+      scrollHint: "Haz scroll",
     },
     photography: {
       title: "Fotografía",
@@ -346,43 +341,36 @@ export const dictionaries: Record<Locale, Dictionary> = {
     contact: {
       heading1: "Hablemos",
       heading2: "Ahora.",
-      intro: "Cuéntame tu proyecto. Cuanto más concreto, mejor: así puedo responderte con una propuesta.",
+      intro: "Completa la frase con tu proyecto y me llegará directamente.",
       locationLabel: "Ubicación actual",
       directLabel: "O escríbeme directamente",
       form: {
-        detailsTitle: "Detalles del proyecto",
-        need: "¿Qué necesitas?",
-        deadline: "¿Para cuándo lo necesitas?",
-        budget: "Presupuesto aproximado",
-        selectPlaceholder: "Elige una opción",
-        storyTitle: "Cuéntamelo",
-        message: "Descripción",
-        messagePlaceholder: "Objetivo, público, tono, referencias… lo que tengas claro.",
-        contactTitle: "Tus datos",
-        name: "Nombre",
-        namePlaceholder: "Tu nombre completo",
-        email: "Email",
-        emailPlaceholder: "hola@ejemplo.com",
-        company: "Empresa, club o agencia (opcional)",
-        companyPlaceholder: "Nombre de la marca o entidad",
-        phone: "Teléfono (opcional)",
-        phonePlaceholder: "+34 600 000 000",
+        greeting: "Hola Marçal, soy",
+        namePlaceholder: "tu nombre",
+        companyLead: "y vengo de",
+        companyPlaceholder: "tu marca (opcional)",
+        needLead: "Necesito",
+        needPlaceholder: "elige una opción",
+        deadlineLead: "y lo necesitaría",
+        deadlinePlaceholder: "elige el plazo",
+        budgetLead: "Sobre el presupuesto:",
+        budgetPlaceholder: "elige un margen",
+        messageLead: "Esto es lo que tengo en mente:",
+        messagePlaceholder: "Cuéntamelo con tus palabras: ideas, referentes, colores, qué te gusta y qué no…",
+        contactLead: "Puedes responderme a",
+        emailPlaceholder: "tu correo",
+        phoneLead: "o llamarme al",
+        phonePlaceholder: "teléfono (opcional)",
         options: {
-          need: {
-            brand: "Diseño de marca",
-            sports: "Diseño deportivo",
-            editorial: "Diseño editorial",
-            web: "Diseño web",
-            other: "Otra cosa",
-          },
-          deadline: { lt2w: "Menos de 2 semanas", w2to4: "2–4 semanas", m1to2: "1–2 meses", flexible: "Flexible" },
-          budget: { b1: "< 50 €", b2: "50 – 150 €", b3: "150 – 400 €", b4: "> 400 €", unknown: "Aún no lo sé" },
+          need: { brand: "diseño de marca", sports: "diseño deportivo", editorial: "diseño editorial", web: "diseño web", other: "otra cosa" },
+          deadline: { lt2w: "en menos de 2 semanas", w2to4: "en 2–4 semanas", m1to2: "en 1–2 meses", flexible: "sin prisa" },
+          budget: { b1: "menos de 50 €", b2: "entre 50 y 150 €", b3: "entre 150 y 400 €", b4: "más de 400 €", unknown: "aún no lo sé" },
         },
-        send: "Enviar el brief",
+        send: "Enviar",
         sending: "Enviando...",
-        successTitle: "¡Brief enviado!",
+        successTitle: "¡Recibido!",
         successBody: "Gracias por contarme el proyecto. Te responderé lo antes posible.",
-        sendAnother: "Enviar otro brief",
+        sendAnother: "Enviar otro mensaje",
         consentPrefix: "Al enviar el formulario aceptas la",
         consentLinkLabel: "política de privacidad",
         errors: {
@@ -443,6 +431,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       featured: "Featured work",
       viewAll: "View all work",
       viewPhotos: "View all photography",
+      scrollHint: "Scroll",
     },
     photography: {
       title: "Photography",
@@ -494,43 +483,36 @@ export const dictionaries: Record<Locale, Dictionary> = {
     contact: {
       heading1: "Let's",
       heading2: "Talk.",
-      intro: "Tell me about your project. The more specific, the better: that way I can reply with a proposal.",
+      intro: "Fill in the sentence with your project and it lands straight in my inbox.",
       locationLabel: "Currently based in",
       directLabel: "Or write to me directly",
       form: {
-        detailsTitle: "Project details",
-        need: "What do you need?",
-        deadline: "When do you need it?",
-        budget: "Approximate budget",
-        selectPlaceholder: "Choose an option",
-        storyTitle: "Tell me more",
-        message: "Description",
-        messagePlaceholder: "Goal, audience, tone, references… whatever is clear to you.",
-        contactTitle: "Your details",
-        name: "Name",
-        namePlaceholder: "Your full name",
-        email: "Email",
-        emailPlaceholder: "hello@example.com",
-        company: "Company, club or agency (optional)",
-        companyPlaceholder: "Name of the brand or organisation",
-        phone: "Phone (optional)",
-        phonePlaceholder: "+34 600 000 000",
+        greeting: "Hi Marçal, I'm",
+        namePlaceholder: "your name",
+        companyLead: "and I'm with",
+        companyPlaceholder: "your brand (optional)",
+        needLead: "I need",
+        needPlaceholder: "pick one",
+        deadlineLead: "and I'd need it",
+        deadlinePlaceholder: "pick a timeframe",
+        budgetLead: "About the budget:",
+        budgetPlaceholder: "pick a range",
+        messageLead: "Here's what I have in mind:",
+        messagePlaceholder: "Tell me in your own words: ideas, references, colours, what you like and what you don't…",
+        contactLead: "You can reach me at",
+        emailPlaceholder: "your email",
+        phoneLead: "or call me on",
+        phonePlaceholder: "phone (optional)",
         options: {
-          need: {
-            brand: "Brand design",
-            sports: "Sports design",
-            editorial: "Editorial design",
-            web: "Web design",
-            other: "Something else",
-          },
-          deadline: { lt2w: "Less than 2 weeks", w2to4: "2–4 weeks", m1to2: "1–2 months", flexible: "Flexible" },
-          budget: { b1: "< €50", b2: "€50 – 150", b3: "€150 – 400", b4: "> €400", unknown: "Not sure yet" },
+          need: { brand: "brand design", sports: "sports design", editorial: "editorial design", web: "web design", other: "something else" },
+          deadline: { lt2w: "in under 2 weeks", w2to4: "in 2–4 weeks", m1to2: "in 1–2 months", flexible: "with no rush" },
+          budget: { b1: "under €50", b2: "between €50 and €150", b3: "between €150 and €400", b4: "over €400", unknown: "not sure yet" },
         },
-        send: "Send the brief",
+        send: "Send",
         sending: "Sending...",
-        successTitle: "Brief sent!",
+        successTitle: "Got it!",
         successBody: "Thanks for telling me about the project. I'll get back to you as soon as I can.",
-        sendAnother: "Send another brief",
+        sendAnother: "Send another message",
         consentPrefix: "By submitting the form you accept the",
         consentLinkLabel: "privacy policy",
         errors: {

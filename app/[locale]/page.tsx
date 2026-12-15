@@ -5,6 +5,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import { locales, isLocale, defaultLocale, type Locale } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import ScrollIntro from "@/components/ScrollIntro";
 import ProjectsSection from "@/components/ProjectsSection";
 import StudioSections from "@/components/StudioSections";
 import Footer from "@/components/Footer";
@@ -31,7 +32,9 @@ export default async function Home({
     <>
       <Header name={about.name} locale={locale} dict={dict} />
       <main>
-        <Hero about={about} locale={locale} />
+        <ScrollIntro hint={dict.home.scrollHint}>
+          <Hero about={about} locale={locale} />
+        </ScrollIntro>
 
         <section className="pb-24 md:pb-32">
           <div className="flex items-end justify-between px-edge-mobile md:px-edge-desktop mb-8 md:mb-12">

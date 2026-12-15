@@ -1,33 +1,26 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { LOGO, LOGO_COLORS } from "@/lib/logo";
 
 /*
- * Entrance animation: the MG monogram, extruded in 3D, spins into place over a
- * soft glow, then shrinks and "docks" into the header logo while the curtain
- * fades away. Plays once per browser session, never with reduced motion (the
- * boot script in the layout decides, via <html data-intro>), can be skipped
- * with a click, tap or key press, and falls back to no intro if WebGL fails.
- *
- * data-intro states:  playing -> exiting -> done
- *   playing: page entrance animations are held back (see globals.css)
- *   exiting: the page animates in underneath while the logo docks
+ * Scroll-driven entrance: the home page opens on a tall "track" with a sticky
+ * stage. While you scroll through the track, the MG monogram (extruded in 3D)
+ * spins in from the distance, then shrinks and docks into the header logo as
+ * the dark curtain fades to reveal the hero underneath. Scrolling back up plays
+ * it in reverse. It runs once per browser session (the boot script in the
+ * layout sets <html data-intro="scroll"> before first paint), never with
+ * reduced motion, and the hero is a plain section whenever the attribute is
+ * absent. data-intro-docked marks the moment the header logo takes over.
  */
 
-const ENTER_MS = 1900; // spin-in duration
-const HOLD_UNTIL_MS = 2500; // when the exit starts, measured from the start
-const EXIT_MS = 1000; // dock + fade duration
-const SAFETY_MS = 8000; // never block the page longer than this
+const SPIN_END = 0.6; // progress at which the monogram has finished spinning in
+const DOCK_START = 0.62; // progress at which it starts flying to the header
+const DOCKED = 0.995; // progress at which the header logo takes over
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
-const easeOutBack = (t: number) => {
-  const c1 = 1.5;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-};
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -55,37 +48,50 @@ const area = (poly: Pt[]) => {
   return Math.abs(a / 2);
 };
 
-export default function Intro3D() {
+export default function ScrollIntro({
+  children,
+  hint,
+}: {
+  children: ReactNode;
+  hint: string;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+
+  // Client-side navigations don't re-run the boot script, so decide here too.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    let seen = false;
+    try {
+      seen = !!sessionStorage.getItem("intro-seen");
+    } catch {
+      /* private mode: treat as unseen */
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || seen) {
+      delete root.dataset.intro;
+    } else {
+      root.dataset.intro = "scroll";
+    }
+    return () => {
+      delete root.dataset.intro;
+      delete root.dataset.introDocked;
+    };
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
+    const track = trackRef.current;
     const host = hostRef.current;
     const glow = glowRef.current;
-    if (!host || !glow || root.dataset.intro !== "playing") return;
+    const hintEl = hintRef.current;
+    if (!track || !host || !glow || !hintEl || root.dataset.intro !== "scroll") return;
 
     let disposed = false;
     let raf = 0;
-    let safety = 0;
     let teardown: (() => void) | null = null;
-
-    const setState = (state: "exiting" | "done") => {
-      root.dataset.intro = state;
-      if (state === "done") {
-        try {
-          sessionStorage.setItem("intro-seen", "1");
-        } catch {
-          /* private mode: the intro just plays again next visit */
-        }
-      }
-    };
-
-    // If anything goes wrong, never leave the page covered.
-    safety = window.setTimeout(() => {
-      teardown?.();
-      setState("done");
-    }, SAFETY_MS);
 
     (async () => {
       try {
@@ -107,7 +113,7 @@ export default function Intro3D() {
         renderer.toneMappingExposure = 0.95;
         const canvas = renderer.domElement;
         canvas.style.cssText =
-          "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none";
+          "position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none";
         host.appendChild(canvas);
 
         const scene = new THREE.Scene();
@@ -217,88 +223,103 @@ export default function Intro3D() {
         };
         window.addEventListener("pointermove", onPointer, { passive: true });
 
-        // --- Skip ----------------------------------------------------------------------
-        let exitAt = HOLD_UNTIL_MS;
-        const t0 = performance.now();
-        const skip = () => {
-          exitAt = Math.min(exitAt, performance.now() - t0);
-        };
-        window.addEventListener("pointerdown", skip);
-        window.addEventListener("keydown", skip);
-
-        // --- Timeline ------------------------------------------------------------------
-        let exiting = false;
-        let exitStart = 0;
-        let dock = { x: 0, y: 0, scale: 0.1 };
-
+        // --- Where the header logo sits, in world units ---------------------------------
+        let dock = { x: 0, y: 0, scale: 0.08 };
         const computeDock = () => {
           const target = document.querySelector<HTMLElement>("[data-logo-target]");
           const w = host.clientWidth;
           const h = host.clientHeight;
           if (!target) {
-            dock = { x: -w / 2 * worldPerPx * 0.9, y: h / 2 * worldPerPx * 0.9, scale: 0.08 };
+            dock = { x: (-w / 2) * worldPerPx * 0.9, y: (h / 2) * worldPerPx * 0.9, scale: 0.08 };
             return;
           }
           const r = target.getBoundingClientRect();
+          const hostTop = host.getBoundingClientRect().top;
           dock = {
             x: (r.left + r.width / 2 - w / 2) * worldPerPx,
-            y: -(r.top + r.height / 2 - h / 2) * worldPerPx,
+            y: -(r.top - hostTop + r.height / 2 - h / 2) * worldPerPx,
             scale: (r.height * worldPerPx) / LOGO_H,
           };
         };
-
-        const finish = () => {
-          cancelAnimationFrame(raf);
-          teardown?.();
-          setState("done");
+        computeDock();
+        const onResize = () => {
+          resize();
+          computeDock();
         };
+        window.removeEventListener("resize", resize);
+        window.addEventListener("resize", onResize);
+
+        // --- Scroll-driven timeline ----------------------------------------------------
+        const readProgress = () => {
+          const total = track.offsetHeight - window.innerHeight;
+          if (total <= 0) return 1;
+          return clamp01(-track.getBoundingClientRect().top / total);
+        };
+        let target = readProgress();
+        let p = target;
+        let docked = false;
+        let seenMarked = false;
+        const t0 = performance.now();
 
         const tick = (now: number) => {
           const t = now - t0;
-          const enter = clamp01(t / ENTER_MS);
-          let scale = lerp(0.3, 1, easeOutBack(clamp01(t / 1500)));
+          target = readProgress();
+          p = lerp(p, target, 0.14);
+          if (Math.abs(p - target) < 0.0004) p = target;
+
+          const enter = clamp01(p / SPIN_END);
+          const eased = easeOutCubic(enter);
+          const x = clamp01((p - DOCK_START) / (1 - DOCK_START));
+          const e = easeInOutCubic(x);
+          const curtain = 1 - clamp01(x / 0.8);
+
+          let scale = lerp(0.42, 1, eased);
           let px = 0;
-          let py = Math.sin(t / 650) * 0.045 * enter;
-          let tiltAmt = enter;
-          let curtain = 1;
-
-          if (!exiting && t >= exitAt) {
-            exiting = true;
-            exitStart = now;
-            computeDock();
-            setState("exiting");
-          }
-
-          if (exiting) {
-            const x = clamp01((now - exitStart) / EXIT_MS);
-            const e = easeInOutCubic(x);
+          let py = Math.sin(t / 650) * 0.045 * (1 - e);
+          if (x > 0) {
             px = lerp(0, dock.x, e);
             py = lerp(py, dock.y, e);
             scale = lerp(scale, dock.scale, e);
-            tiltAmt *= 1 - e;
-            curtain = 1 - clamp01(x / 0.8);
-            if (x >= 1) {
-              finish();
-              return;
-            }
           }
 
           tilt.x = lerp(tilt.x, tilt.tx, 0.06);
           tilt.y = lerp(tilt.y, tilt.ty, 0.06);
+          const tiltAmt = enter * (1 - e);
 
-          pivot.rotation.y =
-            lerp(-Math.PI * 2.4, 0, easeOutExpo(enter)) + tilt.x * 0.45 * tiltAmt;
+          pivot.rotation.y = lerp(-Math.PI * 2.4, 0, eased) + tilt.x * 0.45 * tiltAmt;
           pivot.rotation.x = tilt.y * 0.3 * tiltAmt;
-          pivot.rotation.z = Math.sin(t / 900) * 0.02 * enter * (exiting ? curtain : 1);
-          pivot.position.set(px, py, lerp(-5, 0, easeOutExpo(enter)));
+          pivot.rotation.z = Math.sin(t / 900) * 0.02 * (1 - e);
+          pivot.position.set(px, py, lerp(-5, 0, eased));
           pivot.scale.setScalar(scale);
 
           host.style.backgroundColor = `rgba(15,14,14,${curtain})`;
+          host.style.pointerEvents = curtain > 0.5 ? "auto" : "none";
           glow.style.opacity = String(
-            clamp01(t / 900) * (0.75 + 0.25 * Math.sin(t / 500)) * curtain
+            (0.35 + 0.65 * enter) * (0.85 + 0.15 * Math.sin(t / 500)) * curtain
           );
+          hintEl.style.opacity = String(1 - clamp01(p / 0.07));
 
-          renderer.render(scene, camera);
+          // Hand over to the real header logo once the monogram has docked.
+          const nowDocked = p >= DOCKED;
+          if (nowDocked !== docked) {
+            docked = nowDocked;
+            if (docked) {
+              root.dataset.introDocked = "";
+              if (!seenMarked) {
+                seenMarked = true;
+                try {
+                  sessionStorage.setItem("intro-seen", "1");
+                } catch {
+                  /* ignore */
+                }
+              }
+            } else {
+              delete root.dataset.introDocked;
+            }
+            canvas.style.visibility = docked ? "hidden" : "visible";
+          }
+
+          if (!docked) renderer.render(scene, camera);
           raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -306,11 +327,8 @@ export default function Intro3D() {
         teardown = () => {
           disposed = true;
           cancelAnimationFrame(raf);
-          window.clearTimeout(safety);
-          window.removeEventListener("resize", resize);
+          window.removeEventListener("resize", onResize);
           window.removeEventListener("pointermove", onPointer);
-          window.removeEventListener("pointerdown", skip);
-          window.removeEventListener("keydown", skip);
           geometries.forEach((g) => g.dispose());
           materials.forEach((m) => m.dispose());
           envTexture.dispose();
@@ -320,37 +338,50 @@ export default function Intro3D() {
           teardown = null;
         };
       } catch {
-        // No WebGL (or the chunk failed to load): skip the intro entirely.
-        window.clearTimeout(safety);
-        setState("done");
+        // No WebGL (or the chunk failed to load): fall back to a plain hero.
+        delete root.dataset.intro;
+        delete root.dataset.introDocked;
       }
     })();
 
     return () => {
       disposed = true;
-      window.clearTimeout(safety);
       cancelAnimationFrame(raf);
       teardown?.();
     };
   }, []);
 
   return (
-    <div
-      id="intro"
-      ref={hostRef}
-      aria-hidden="true"
-      className="fixed inset-0 z-[90]"
-      style={{ backgroundColor: "#0f0e0e" }}
-    >
-      <div
-        ref={glowRef}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[95vmin] w-[95vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(238,124,127,0.45), rgba(185,164,255,0.2) 48%, transparent 72%)",
-          filter: "blur(30px)",
-        }}
-      />
+    <div ref={trackRef} className="scroll-intro-track">
+      <div className="scroll-intro-stage">
+        {children}
+        <div
+          ref={hostRef}
+          aria-hidden="true"
+          className="scroll-intro-curtain"
+          style={{ backgroundColor: "#0f0e0e" }}
+        >
+          <div
+            ref={glowRef}
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[95vmin] w-[95vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(238,124,127,0.45), rgba(185,164,255,0.2) 48%, transparent 72%)",
+              filter: "blur(30px)",
+            }}
+          />
+          <div
+            ref={hintRef}
+            className="pointer-events-none absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 font-label text-label uppercase text-on-surface-variant"
+          >
+            {hint}
+            <span
+              className="block h-10 w-px bg-primary"
+              style={{ animation: "scroll-hint 1.8s ease-in-out infinite" }}
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

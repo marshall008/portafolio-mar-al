@@ -116,225 +116,233 @@ export default function ContactForm({ dict, locale }: { dict: Dictionary; locale
     );
   }
 
+  const problems = [errors.name, errors.need, errors.email].filter(Boolean) as string[];
+
   return (
     <div className="glow-ring glow-ring--soft rounded-2xl">
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      data-glow
-      className="rounded-2xl bg-surface-container p-6 md:p-10 text-on-surface flex flex-col gap-10 md:gap-12"
-    >
-      <input
-        type="text"
-        name="website"
-        value={form.website}
-        onChange={(e) => updateField("website", e.target.value)}
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        hidden
-        style={{ display: "none" }}
-      />
-
-      <Section number="01" title={t.detailsTitle}>
-        <Field
-          label={t.need}
-          error={errors.need}
-          input={
-            <select
-              value={form.need}
-              onChange={(e) => updateField("need", e.target.value)}
-              className={inputClass(!!errors.need)}
-            >
-              <option value="" disabled>
-                {t.selectPlaceholder}
-              </option>
-              {NEED_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {opt.need[key]}
-                </option>
-              ))}
-            </select>
-          }
-        />
-
-        <Field
-          label={t.deadline}
-          input={
-            <select
-              value={form.deadline}
-              onChange={(e) => updateField("deadline", e.target.value)}
-              className={inputClass(false)}
-            >
-              <option value="">{t.selectPlaceholder}</option>
-              {DEADLINE_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {opt.deadline[key]}
-                </option>
-              ))}
-            </select>
-          }
-        />
-
-        <Field
-          label={t.budget}
-          input={
-            <select
-              value={form.budget}
-              onChange={(e) => updateField("budget", e.target.value)}
-              className={inputClass(false)}
-            >
-              <option value="">{t.selectPlaceholder}</option>
-              {BUDGET_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {opt.budget[key]}
-                </option>
-              ))}
-            </select>
-          }
-        />
-      </Section>
-
-      <Section number="02" title={t.storyTitle}>
-        <Field
-          label={t.message}
-          input={
-            <textarea
-              placeholder={t.messagePlaceholder}
-              rows={5}
-              value={form.message}
-              onChange={(e) => updateField("message", e.target.value)}
-              className={`${inputClass(false)} resize-none`}
-            />
-          }
-        />
-      </Section>
-
-      <Section number="03" title={t.contactTitle}>
-        <Field
-          label={t.name}
-          error={errors.name}
-          input={
-            <input
-              type="text"
-              autoComplete="name"
-              placeholder={t.namePlaceholder}
-              value={form.name}
-              onChange={(e) => updateField("name", e.target.value)}
-              className={inputClass(!!errors.name)}
-            />
-          }
-        />
-        <Field
-          label={t.email}
-          error={errors.email}
-          input={
-            <input
-              type="email"
-              autoComplete="email"
-              placeholder={t.emailPlaceholder}
-              value={form.email}
-              onChange={(e) => updateField("email", e.target.value)}
-              className={inputClass(!!errors.email)}
-            />
-          }
-        />
-        <Field
-          label={t.company}
-          input={
-            <input
-              type="text"
-              autoComplete="organization"
-              placeholder={t.companyPlaceholder}
-              value={form.company}
-              onChange={(e) => updateField("company", e.target.value)}
-              className={inputClass(false)}
-            />
-          }
-        />
-        <Field
-          label={t.phone}
-          input={
-            <input
-              type="tel"
-              autoComplete="tel"
-              placeholder={t.phonePlaceholder}
-              value={form.phone}
-              onChange={(e) => updateField("phone", e.target.value)}
-              className={inputClass(false)}
-            />
-          }
-        />
-      </Section>
-
-      {formError && (
-        <p className="font-label text-label text-error" role="alert">
-          {formError}
-        </p>
-      )}
-
-      <p className="font-label text-[11px] text-on-surface-variant">
-        {t.consentPrefix}{" "}
-        <Link
-          href={`/${locale}/privacy`}
-          className="underline underline-offset-2 hover:text-primary transition-colors"
-        >
-          {t.consentLinkLabel}
-        </Link>
-        .
-      </p>
-
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="rounded-full bg-primary text-on-primary hover:bg-secondary font-display font-black text-2xl md:text-3xl uppercase py-5 md:py-6 px-8 transition-colors duration-300 flex justify-between items-center w-full group disabled:opacity-60"
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        data-glow
+        className="rounded-2xl bg-surface-container p-6 md:p-10 text-on-surface flex flex-col gap-8 md:gap-10"
       >
-        {status === "loading" ? t.sending : t.send}
-        <ArrowRightIcon className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
-      </button>
-    </form>
+        <input
+          type="text"
+          name="website"
+          value={form.website}
+          onChange={(e) => updateField("website", e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          hidden
+          style={{ display: "none" }}
+        />
+
+        {/* The form reads as one sentence; each blank is a field. */}
+        <div className="font-display text-2xl md:text-[2rem] font-bold leading-[1.75] md:leading-[1.8]">
+          <p>
+            {t.greeting}{" "}
+            <Blank
+              label={t.greeting}
+              error={!!errors.name}
+              value={form.name}
+              placeholder={t.namePlaceholder}
+              autoComplete="name"
+              onChange={(v) => updateField("name", v)}
+            />{" "}
+            {t.companyLead}{" "}
+            <span className="whitespace-nowrap">
+              <Blank
+                label={t.companyLead}
+                value={form.company}
+                placeholder={t.companyPlaceholder}
+                autoComplete="organization"
+                onChange={(v) => updateField("company", v)}
+              />
+              .
+            </span>
+          </p>
+          <p>
+            {t.needLead}{" "}
+            <Choice
+              label={t.needLead}
+              error={!!errors.need}
+              value={form.need}
+              placeholder={t.needPlaceholder}
+              onChange={(v) => updateField("need", v)}
+              options={NEED_KEYS.map((key) => [key, opt.need[key]])}
+            />{" "}
+            {t.deadlineLead}{" "}
+            <span className="whitespace-nowrap">
+              <Choice
+                label={t.deadlineLead}
+                value={form.deadline}
+                placeholder={t.deadlinePlaceholder}
+                onChange={(v) => updateField("deadline", v)}
+                options={DEADLINE_KEYS.map((key) => [key, opt.deadline[key]])}
+              />
+              .
+            </span>
+          </p>
+          <p>
+            {t.budgetLead}{" "}
+            <span className="whitespace-nowrap">
+              <Choice
+                label={t.budgetLead}
+                value={form.budget}
+                placeholder={t.budgetPlaceholder}
+                onChange={(v) => updateField("budget", v)}
+                options={BUDGET_KEYS.map((key) => [key, opt.budget[key]])}
+              />
+              .
+            </span>
+          </p>
+        </div>
+
+        <label className="flex flex-col gap-3">
+          <span className="font-display text-2xl md:text-[2rem] font-bold leading-tight">
+            {t.messageLead}
+          </span>
+          <textarea
+            placeholder={t.messagePlaceholder}
+            rows={5}
+            value={form.message}
+            onChange={(e) => updateField("message", e.target.value)}
+            className="w-full resize-none rounded-xl border border-white/15 bg-black/20 p-4 font-body text-body-lg placeholder:text-surface-dim focus:border-primary focus:outline-none transition-colors"
+          />
+        </label>
+
+        <p className="font-display text-2xl md:text-[2rem] font-bold leading-[1.75] md:leading-[1.8]">
+          {t.contactLead}{" "}
+          <Blank
+            label={t.contactLead}
+            type="email"
+            error={!!errors.email}
+            value={form.email}
+            placeholder={t.emailPlaceholder}
+            autoComplete="email"
+            onChange={(v) => updateField("email", v)}
+          />{" "}
+          {t.phoneLead}{" "}
+          <span className="whitespace-nowrap">
+            <Blank
+              label={t.phoneLead}
+              type="tel"
+              value={form.phone}
+              placeholder={t.phonePlaceholder}
+              autoComplete="tel"
+              onChange={(v) => updateField("phone", v)}
+            />
+            .
+          </span>
+        </p>
+
+        {(problems.length > 0 || formError) && (
+          <ul className="flex flex-col gap-1 font-label text-label text-error" role="alert">
+            {problems.map((message) => (
+              <li key={message}>{message}</li>
+            ))}
+            {formError && <li>{formError}</li>}
+          </ul>
+        )}
+
+        <p className="font-label text-[11px] text-on-surface-variant">
+          {t.consentPrefix}{" "}
+          <Link
+            href={`/${locale}/privacy`}
+            className="underline underline-offset-2 hover:text-primary transition-colors"
+          >
+            {t.consentLinkLabel}
+          </Link>
+          .
+        </p>
+
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="rounded-full bg-primary text-on-primary hover:bg-secondary font-display font-black text-2xl md:text-3xl uppercase py-5 md:py-6 px-8 transition-colors duration-300 flex justify-between items-center w-full group disabled:opacity-60"
+        >
+          {status === "loading" ? t.sending : t.send}
+          <ArrowRightIcon className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
+        </button>
+      </form>
     </div>
   );
 }
 
-function Section({ number, title, children }: { number: string; title: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-8">
-      <p className="flex items-baseline gap-3 border-b border-white/15 pb-3 font-label text-label uppercase text-on-surface-variant">
-        <span className="text-primary">{number}</span>
-        {title}
-      </p>
-      {children}
-    </div>
-  );
-}
+const blankClass = (error: boolean) =>
+  `inline-block max-w-full bg-transparent border-b-2 px-1 align-baseline font-display font-bold text-primary placeholder:text-on-surface-variant/50 focus:outline-none transition-colors ${
+    error ? "border-error" : "border-primary/50 focus:border-primary"
+  }`;
 
-function Field({
+/** A text blank inside the sentence, sized to what is typed (or to its placeholder). */
+function Blank({
   label,
-  error,
-  input,
+  value,
+  placeholder,
+  onChange,
+  type = "text",
+  autoComplete,
+  error = false,
 }: {
   label: string;
-  error?: string;
-  input: ReactNode;
-}) {
+  value: string;
+  placeholder: string;
+  onChange: (value: string) => void;
+  type?: string;
+  autoComplete?: string;
+  error?: boolean;
+}): ReactNode {
+  const width = Math.max(value.length, placeholder.length, 6);
   return (
-    <div className="relative group">
-      <label className="font-label text-label uppercase text-on-surface font-bold block mb-2 transition-colors group-focus-within:text-primary">
-        {label}
-      </label>
-      {input}
-      {error && (
-        <p className="mt-2 font-label text-[11px] text-error" role="alert">
-          {error}
-        </p>
-      )}
-    </div>
+    <input
+      type={type}
+      aria-label={label}
+      aria-invalid={error}
+      autoComplete={autoComplete}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      style={{ width: `calc(${width}ch + 0.6em)` }}
+      className={blankClass(error)}
+    />
   );
 }
 
-function inputClass(hasError: boolean) {
-  return `w-full bg-transparent border-b-2 ${
-    hasError ? "border-error" : "border-white/30"
-  } py-2 font-body text-body-lg focus:outline-none focus:border-primary transition-colors placeholder:text-surface-dim [&>option]:bg-[#101012] [&>option]:text-[#f5f5f4]`;
+/** A drop-down blank inside the sentence. */
+function Choice({
+  label,
+  value,
+  placeholder,
+  onChange,
+  options,
+  error = false,
+}: {
+  label: string;
+  value: string;
+  placeholder: string;
+  onChange: (value: string) => void;
+  options: [string, string][];
+  error?: boolean;
+}): ReactNode {
+  return (
+    <select
+      aria-label={label}
+      aria-invalid={error}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className={`${blankClass(error)} cursor-pointer [&>option]:bg-[#101012] [&>option]:text-[#f5f5f4] [&>option]:font-body ${
+        value === "" ? "text-on-surface-variant/70" : ""
+      }`}
+    >
+      <option value="" disabled>
+        {placeholder}
+      </option>
+      {options.map(([key, text]) => (
+        <option key={key} value={key}>
+          {text}
+        </option>
+      ))}
+    </select>
+  );
 }

@@ -6,11 +6,10 @@ import { locales, isLocale, defaultLocale, type Locale } from "@/lib/i18n";
 import ConsentBanner from "@/components/ConsentBanner";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
-import Intro3D from "@/components/Intro3D";
 import GlowPointer from "@/components/GlowPointer";
 
-/** Runs before first paint: marks JS as available and decides whether the 3D intro plays (once per session, never with reduced motion). */
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add("js");var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r&&!sessionStorage.getItem("intro-seen"))d.setAttribute("data-intro","playing");}catch(e){}})();`;
+/** Runs before first paint: marks JS as available and, on the home page only, switches on the scroll-driven 3D intro (once per session, never with reduced motion). */
+const bootScript = `(function(){try{var d=document.documentElement;d.classList.add("js");var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var h=/^\\/(ca|es|en)\\/?$/.test(location.pathname);if(!r&&h&&!sessionStorage.getItem("intro-seen"))d.setAttribute("data-intro","scroll");}catch(e){}})();`;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -47,7 +46,6 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="bg-surface font-body text-on-surface antialiased">
-        <Intro3D />
         <SmoothScroll />
         <CustomCursor />
         <GlowPointer />

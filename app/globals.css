@@ -380,26 +380,47 @@ html.has-custom-cursor [data-cursor] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Intro: hold the page's entrance animations until the 3D intro ends. */
+/* Scroll intro: the 3D monogram is driven by scroll progress.         */
+/* html[data-intro] is set on the home page (see the boot script and   */
+/* ScrollIntro); without it the hero is just a normal section.         */
 /* ------------------------------------------------------------------ */
-#intro {
+.scroll-intro-curtain {
   display: none;
 }
-html[data-intro="playing"] #intro,
-html[data-intro="exiting"] #intro {
+html[data-intro] .scroll-intro-track {
+  height: calc(100vh + 200vh);
+  height: calc(100svh + 200svh);
+}
+html[data-intro] .scroll-intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+html[data-intro] .scroll-intro-curtain {
   display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
 }
 /* The header logo stays hidden until the 3D one has docked onto it. */
-html[data-intro="playing"] [data-logo-target],
-html[data-intro="exiting"] [data-logo-target] {
+html[data-intro]:not([data-intro-docked]) [data-logo-target] {
   opacity: 0;
 }
-html[data-intro="playing"] .animate-line-up,
-html[data-intro="playing"] .animate-fade-up {
-  animation-play-state: paused;
-}
-html[data-intro="playing"] {
-  overflow: hidden;
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    transform-origin: top;
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -414,7 +435,7 @@ html[data-intro="playing"] {
   .glow-ring::after {
     animation: none;
   }
-  #intro {
+  .scroll-intro-curtain {
     display: none !important;
   }
 }
