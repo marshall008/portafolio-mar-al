@@ -387,6 +387,28 @@ html.has-custom-cursor [data-cursor] {
 }
 
 /* ------------------------------------------------------------------ */
+/* Client logos: white, with a soft gradient fading in on hover.       */
+/* ------------------------------------------------------------------ */
+.client-logo-mark {
+  display: block;
+  position: relative;
+  background: #fff;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.client-logo-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--color-primary), var(--color-secondary));
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.client-logo:hover .client-logo-mark::after {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
 /* Scroll intro: the 3D monogram is driven by scroll progress.         */
 /* html[data-intro] is set on the home page (see the boot script and   */
 /* ScrollIntro); without it the hero is just a normal section.         */
@@ -452,5 +474,8 @@ html[data-intro]:not([data-intro-ui]) [data-intro-hide] {
   }
   .scroll-intro-curtain {
     display: none !important;
+  }
+  .client-logo-mark::after {
+    transition: none;
   }
 }

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getClients } from "@/lib/clients";
 import type { Dictionary } from "@/lib/dictionaries";
 import Reveal from "./Reveal";
@@ -19,7 +18,7 @@ export default function ClientsSection({ dict }: { dict: Dictionary }) {
         <h2 className="font-display font-black uppercase text-4xl md:text-6xl leading-none md:col-span-5">
           {dict.clients.title}
         </h2>
-        <p className="font-display text-xl md:text-3xl font-bold leading-[1.2] md:col-span-7">
+        <p className="font-display text-lg md:text-2xl font-light leading-snug text-on-surface-variant md:col-span-7">
           {dict.clients.lead}
         </p>
       </div>
@@ -28,14 +27,20 @@ export default function ClientsSection({ dict }: { dict: Dictionary }) {
         {clients.map((client, i) => (
           <li key={client.name}>
             <Reveal delay={i * 0.08}>
-              <Image
-                src={client.logo}
-                alt={client.name}
-                width={client.width}
-                height={client.height}
-                sizes="(min-width: 768px) 300px, 200px"
-                className={`${SIZES[client.size]} w-auto opacity-90 transition-opacity duration-300 hover:opacity-100`}
-              />
+              {/* The white logo is a mask, so a hover gradient can fill its shape. */}
+              <div className="client-logo">
+                <span
+                  role="img"
+                  aria-label={client.name}
+                  className={`client-logo-mark ${SIZES[client.size]}`}
+                  style={
+                    {
+                      aspectRatio: `${client.width} / ${client.height}`,
+                      "--logo": `url(${client.logo})`,
+                    } as React.CSSProperties
+                  }
+                />
+              </div>
             </Reveal>
           </li>
         ))}
