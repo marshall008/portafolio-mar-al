@@ -1,0 +1,16 @@
+[
+  {
+    "name": "El Ral",
+    "logo": "/images/clients/el-ral.png",
+    "width": 494,
+    "height": 552,
+    "size": "tall"
+  },
+  {
+    "name": "Tramun Excavacions",
+    "logo": "/images/clients/tramun.png",
+    "width": 1311,
+    "height": 231,
+    "size": "wide"
+  }
+]

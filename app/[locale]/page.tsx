@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import ScrollIntro from "@/components/ScrollIntro";
 import ProjectsSection from "@/components/ProjectsSection";
 import StudioSections from "@/components/StudioSections";
+import ClientsSection from "@/components/ClientsSection";
 import Footer from "@/components/Footer";
 import { ArrowRightIcon } from "@/components/Icons";
 
@@ -62,6 +63,8 @@ export default async function Home({
         </section>
 
         <StudioSections dict={dict} locale={locale} />
+
+        <ClientsSection dict={dict} />
 
         {photos.length > 0 && (
           <section className="pb-24 md:pb-32">

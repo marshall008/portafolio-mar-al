@@ -50,6 +50,10 @@ export type Dictionary = {
     updated: string;
     palette: string;
   };
+  clients: {
+    title: string;
+    lead: string;
+  };
   studio: {
     whatTitle: string;
     whatLead: string;
@@ -178,6 +182,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
       viewPost: "Veure publicació",
       updated: "Actualitzat",
       palette: "Paleta",
+    },
+    clients: {
+      title: "Amb qui he treballat",
+      lead: "Empreses que han confiat en mi.",
     },
     studio: {
       whatTitle: "Què faig",
@@ -321,6 +329,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
       updated: "Actualizado",
       palette: "Paleta",
     },
+    clients: {
+      title: "Con quién he trabajado",
+      lead: "Empresas que han confiado en mí.",
+    },
     studio: {
       whatTitle: "Qué hago",
       whatLead: "Doy forma visual a marcas, clubes y proyectos para que se reconozcan y se recuerden.",
@@ -462,6 +474,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
       viewPost: "View post",
       updated: "Updated",
       palette: "Palette",
+    },
+    clients: {
+      title: "Who I've worked with",
+      lead: "Companies that have trusted me.",
     },
     studio: {
       whatTitle: "What I do",
